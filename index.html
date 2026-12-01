@@ -235,14 +235,15 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
         </article>
       </div>
       <figure class="viewer">
-        <div class="stage"><img id="cfd-bild" src="img/cfd-snett-bak.webp" width="1500" height="1191" alt="CFD-bild av formelbilen snett bakifrån, färgad efter skin friction"></div>
+        <div class="stage"><img id="cfd-bild" src="img/cfd-fram.webp" width="1500" height="1208" alt="CFD-bild av formelbilen snett framifrån, färgad efter tryckkoefficient"></div>
         <div class="bar" role="group" aria-label="Välj CFD-vy">
-          <button type="button" id="vy-snett-bak" aria-pressed="true" data-src="img/cfd-snett-bak.webp" data-alt="CFD-bild av formelbilen snett bakifrån, färgad efter skin friction" data-cap="Skin friction på hela bilen, sedd snett bakifrån. Linjerna visar hur luften rör sig längs ytan. Blått är långsam luft nära ytan, rött är snabb.">Snett bakifrån</button>
-          <button type="button" id="vy-snett-fram" aria-pressed="false" data-src="img/cfd-snett-fram.webp" data-alt="CFD-bild av formelbilen från sidan, färgad efter skin friction" data-cap="Samma beräkning från sidan. Här syns flödet över bakvingens undersida och kring hjulen.">Från sidan</button>
-          <button type="button" id="vy-bak" aria-pressed="false" data-src="img/cfd-bak.webp" data-alt="CFD-bild av formelbilen rakt bakifrån, färgad efter skin friction" data-cap="Rakt bakifrån. Bakvingen överst, bakhjulen och hjulupphängningen nedanför.">Rakt bakifrån</button>
-          <button type="button" id="vy-vak" aria-pressed="false" data-src="img/cfd-vak.webp" data-alt="CFD-bild med en isoyta som visar vaken bakom hjul, förare och vingar" data-cap="Isoyta där totaltryckskoefficienten är noll. Den visar var luften har tappat sin energi: i vaken bakom hjulen, föraren och vingarna.">Vaken</button>
+          <button type="button" id="vy-fram" aria-pressed="true" data-src="img/cfd-fram.webp" data-alt="CFD-bild av formelbilen snett framifrån, färgad efter tryckkoefficient" data-cap="Tryckkoefficient på hela bilen. Rött är högt tryck och blått är lågt. Vingarnas ovansidor är röda eftersom luften trycker dem nedåt.">Snett framifrån</button>
+          <button type="button" id="vy-bak" aria-pressed="false" data-src="img/cfd-bak.webp" data-alt="CFD-bild av formelbilen snett bakifrån, färgad efter tryckkoefficient" data-cap="Snett bakifrån. Här syns bakvingens element, bakhjulen och diffusorn under bilen.">Snett bakifrån</button>
+          <button type="button" id="vy-sida" aria-pressed="false" data-src="img/cfd-sida.webp" data-alt="CFD-bild av formelbilen från sidan, färgad efter tryckkoefficient" data-cap="Från sidan. Trycket är högst på nosen och på vingarnas ovansidor.">Från sidan</button>
+          <button type="button" id="vy-ovan" aria-pressed="false" data-src="img/cfd-ovan.webp" data-alt="CFD-bild av formelbilen ovanifrån, färgad efter tryckkoefficient" data-cap="Ovanifrån. Det röda på vingarna är högt tryck som pressar bilen mot marken.">Ovanifrån</button>
+          <button type="button" id="vy-under" aria-pressed="false" data-src="img/cfd-under.webp" data-alt="CFD-bild av formelbilens undersida, färgad efter tryckkoefficient" data-cap="Undersidan. De blå ytorna är lågt tryck under framvingen och golvet. Det är där en stor del av bilens downforce kommer ifrån.">Undersidan</button>
         </div>
-        <figcaption id="cfd-text">Skin friction på hela bilen, sedd snett bakifrån. Linjerna visar hur luften rör sig längs ytan. Blått är långsam luft nära ytan, rött är snabb.</figcaption>
+        <figcaption id="cfd-text">Tryckkoefficient på hela bilen. Rött är högt tryck och blått är lågt. Vingarnas ovansidor är röda eftersom luften trycker dem nedåt.</figcaption>
       </figure>
     </div>
   </div>
