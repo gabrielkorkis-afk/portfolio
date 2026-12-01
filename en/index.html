@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gabriel Korkis Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: kolfibersvart sida i bilens färger. Strömlinjer kring en vingprofil bär sidhuvudet,
+   bilder i full bredd bryter av mellan lugna sektioner med etikett i vänstermarginalen. */
+:root {
+  color-scheme: dark;
+  --bg: #0a0d10; --surface: #12171c; --ink: #eef2f5; --muted: #8e9aa7; --line: #222a33;
+  --accent: #2aa9e2; --accent-ink: #06121a; --hot: #f04a2d; --flow: #26323d;
+  --display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --weave: repeating-linear-gradient(45deg, rgba(255,255,255,0.022) 0 3px, transparent 3px 6px),
+           repeating-linear-gradient(-45deg, rgba(255,255,255,0.016) 0 3px, transparent 3px 6px);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.0625rem; line-height: 1.6; }
+.wrap { max-width: 68rem; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.label { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.label::before { content: ""; display: inline-block; width: 1.25rem; height: 2px; background: var(--hot); vertical-align: middle; margin-right: 0.6rem; }
+
+/* Sidhuvud */
+header { position: relative; overflow: hidden; background: var(--weave), radial-gradient(120% 90% at 78% 40%, #131b23 0%, var(--bg) 62%); border-bottom: 1px solid var(--line); }
+#flow { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero { position: relative; padding-block: 5rem 2.5rem; display: grid; gap: 1.6rem; pointer-events: none; }
+.hero a, .hero button { pointer-events: auto; }
+.hero h1 { font-size: clamp(2.9rem, 10vw, 7rem); font-weight: 800; font-stretch: 125%; line-height: 0.92; letter-spacing: -0.015em; text-transform: uppercase; }
+.hero h1 span { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+.hero .lead { max-width: 33rem; font-size: 1.2rem; line-height: 1.5; text-shadow: 0 0 18px var(--bg), 0 0 6px var(--bg); }
+.links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.btn { font-family: var(--mono); font-size: 0.85rem; padding: 0.7rem 1.1rem; border: 1px solid #3a4652; color: var(--ink); background: rgba(10,13,16,0.7); text-decoration: none; cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 500; }
+.btn.primary:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.caption { position: relative; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); padding-block: 0 1rem; max-width: 36rem; pointer-events: none; }
+
+/* Löpande band */
+.ticker { overflow: hidden; border-bottom: 1px solid var(--line); background: var(--surface); }
+.ticker div { display: flex; gap: 2.5rem; width: max-content; padding-block: 0.7rem; font-family: var(--display); font-weight: 700; font-stretch: 118%; font-size: 0.95rem; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; animation: band 38s linear infinite; }
+.ticker span:nth-child(3n+1) { color: var(--accent); }
+.ticker span:nth-child(3n+2) { color: var(--muted); }
+@keyframes band { to { transform: translateX(-50%); } }
+
+/* Sektioner */
+section { border-bottom: 1px solid var(--line); }
+.sec { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.5rem 2.5rem; padding-block: 4rem; }
+.sec > .label { padding-top: 0.55rem; }
+.sec h2 { font-size: clamp(1.7rem, 3.8vw, 2.5rem); font-weight: 800; font-stretch: 114%; line-height: 1.08; margin-bottom: 1.4rem; }
+.prose { max-width: 40rem; display: grid; gap: 1rem; }
+.prose p { color: #cfd6dd; }
+
+/* Fakta */
+dl { margin: 0; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0; margin-top: 2.25rem; border-top: 1px solid var(--line); }
+.facts div { padding: 1rem 1.25rem 1.1rem 0; border-bottom: 1px solid var(--line); }
+.facts dt { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.facts dd { margin: 0.25rem 0 0; }
+
+/* Bilder i full bredd */
+.band { position: relative; border-bottom: 1px solid var(--line); background: #000; }
+.band img { display: block; width: 100%; height: auto; max-height: 34rem; object-fit: cover; }
+.band .over { position: absolute; inset: auto 0 0 0; padding-block: 3rem 1.25rem; background: linear-gradient(transparent, rgba(5,7,9,0.92)); }
+.band .over p { font-family: var(--mono); font-size: 0.75rem; color: #c3ccd5; max-width: 40rem; }
+.shout { padding-block: 4.5rem 3rem; background: var(--weave), var(--bg); }
+.shout p { font-family: var(--display); font-weight: 800; font-stretch: 125%; text-transform: uppercase; line-height: 0.95; letter-spacing: -0.01em; font-size: clamp(2.2rem, 8.2vw, 6rem); }
+.shout em { font-style: normal; color: var(--accent); }
+.shout em + em { color: var(--hot); }
+
+/* Arbeten */
+.works { display: grid; border-top: 1px solid #3a4652; }
+.work { position: relative; display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 0.5rem 2rem; padding: 1.6rem 0 1.6rem 0; border-bottom: 1px solid var(--line); transition: padding-left .2s ease, background .2s ease; }
+.work::before { content: ""; position: absolute; left: 0; top: -1px; bottom: -1px; width: 3px; background: var(--accent); transform: scaleY(0); transform-origin: top; transition: transform .2s ease; }
+.work:hover { padding-left: 1.1rem; background: linear-gradient(90deg, rgba(42,169,226,0.07), transparent 60%); }
+.work:hover::before { transform: scaleY(1); }
+.work:last-child { border-bottom: 0; }
+.work h3 { font-size: 1.3rem; font-weight: 700; font-stretch: 110%; line-height: 1.2; }
+.work .when { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin-top: 0.4rem; }
+.work p { max-width: 38rem; color: #cfd6dd; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.9rem 0 0; padding: 0; list-style: none; }
+.tags li { font-family: var(--mono); font-size: 0.72rem; padding: 0.15rem 0.55rem; border: 1px solid #33404c; color: #b9c4cf; }
+
+/* CFD-visare */
+.viewer { margin-top: 2.5rem; border: 1px solid var(--line); background: radial-gradient(90% 80% at 50% 45%, #1b232c 0%, #0c1014 78%); }
+.viewer .stage { position: relative; aspect-ratio: 3 / 2; max-width: 100%; }
+.viewer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 1.25rem; transition: opacity .25s ease; }
+.viewer .bar { display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid var(--line); }
+.viewer button { flex: 1 1 8rem; font-family: var(--mono); font-size: 0.78rem; padding: 0.8rem 0.75rem; background: transparent; color: var(--muted); border: 0; border-right: 1px solid var(--line); border-top: 2px solid transparent; cursor: pointer; text-align: left; }
+.viewer button:last-child { border-right: 0; }
+.viewer button:hover { color: var(--ink); }
+.viewer button[aria-pressed="true"] { color: var(--ink); border-top-color: var(--accent); background: rgba(42,169,226,0.08); }
+.viewer figcaption { font-family: var(--mono); font-size: 0.76rem; line-height: 1.55; color: var(--muted); padding: 0.9rem 1rem 1.1rem; border-top: 1px solid var(--line); min-height: 4.6rem; }
+figure { margin: 0; }
+
+/* Process */
+.process { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); counter-reset: steg; }
+.process li { counter-increment: steg; position: relative; padding: 1.4rem 0.9rem 1.1rem 0; border-top: 2px solid #33404c; font-weight: 600; line-height: 1.3; }
+.process li::after { content: ""; position: absolute; top: -6px; left: 0; width: 10px; height: 10px; background: var(--bg); border: 2px solid var(--accent); border-radius: 50%; }
+.process li:last-child::after { background: var(--hot); border-color: var(--hot); }
+.process li::before { content: counter(steg, decimal-leading-zero); display: block; font-family: var(--mono); font-weight: 400; font-size: 0.72rem; color: var(--accent); margin-bottom: 0.3rem; }
+.process small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; }
+
+/* Tidslinje */
+.timeline { display: grid; border-top: 1px solid #3a4652; }
+.timeline div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.25rem 1.5rem; padding-block: 0.95rem; border-bottom: 1px solid var(--line); }
+.timeline div:last-child { border-bottom: 0; }
+.timeline dt { font-family: var(--mono); font-size: 0.82rem; color: var(--accent); font-variant-numeric: tabular-nums; padding-top: 0.2rem; }
+.timeline dd { margin: 0; }
+.timeline strong { font-weight: 600; }
+.timeline span { display: block; color: var(--muted); font-size: 0.95rem; }
+
+/* Verktyg */
+.tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.75rem 2rem; }
+.tools h3 { font-family: var(--mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+.tools ul { margin: 0; padding: 0; list-style: none; }
+.tools li { padding-block: 0.35rem; border-bottom: 1px solid var(--line); }
+
+/* Kontakt */
+.contact { display: grid; gap: 1rem; }
+.contact h2 { font-size: clamp(2.2rem, 7vw, 4.5rem); text-transform: uppercase; font-stretch: 122%; line-height: 0.95; }
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.mail code { font-family: var(--mono); font-size: 1.05rem; user-select: all; overflow-wrap: anywhere; }
+footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); background: var(--weave), var(--bg); }
+
+@media (max-width: 720px) {
+  .sec { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; padding-block: 2.75rem; }
+  .work { grid-template-columns: minmax(0, 1fr); }
+  .timeline div { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-block: 9.5rem 2rem; }
+  .viewer img { padding: 0.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ticker div { animation: none; }
+  .work, .work::before, .viewer img { transition: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero">
+      <p class="label">Portfolio · Mechanical Engineering · Linköping</p>
+      <h1>Gabriel<br><span>Korkis</span></h1>
+      <p class="lead">I design aerodynamics, build it in carbon fibre and lead the composite production in LiU Formula Student. M.Sc. Mechanical Engineering student at Linköping University.</p>
+      <div class="links">
+        <a class="btn primary" href="#arbeten">See my work</a>
+        <a class="btn" href="https://www.linkedin.com/in/gabrielkorkis/">LinkedIn</a>
+        <a class="btn" href="#kontakt">Contact</a>
+        <a class="btn" href="../" lang="sv">Svenska</a>
+      </div>
+    </div>
+    <p class="caption">Move the wing with your mouse. The streamlines are potential flow around a Joukowski aerofoil, flipped like a rear wing so that the lift points downwards. A real rear wing has several elements and much messier air.</p>
+  </div>
+</header>
+<div class="ticker" aria-hidden="true"><div><span>CFD</span><span>Carbon fibre</span><span>CATIA</span><span>Layup</span><span>Aerodynamics</span><span>FEM</span><span>Production</span><span>Vehicle testing</span><span>Surface modelling</span><span>Composites</span><span>Creo</span><span>SolidWorks</span><span>CFD</span><span>Carbon fibre</span><span>CATIA</span><span>Layup</span><span>Aerodynamics</span><span>FEM</span><span>Production</span><span>Vehicle testing</span><span>Surface modelling</span><span>Composites</span><span>Creo</span><span>SolidWorks</span></div></div>
+
+<main>
+<section id="om">
+  <div class="wrap sec">
+    <p class="label">About me</p>
+    <div>
+      <h2>I like following an idea all the way to a finished product</h2>
+      <div class="prose">
+        <p>I am studying for an M.Sc. in Mechanical Engineering and have been active in LiU Formula Student since 2024. Every year we design, build and race our own formula car, and I have worked with testing, aerodynamics and production.</p>
+        <p>Today I lead the team's composite production. Last season I designed the rear wing and the aero parts around the wheels, and then built them myself in carbon fibre. Alongside my studies I work as a teaching assistant at the university.</p>
+        <p>What I enjoy most is when theory meets practice: when a shape that started in CFD and CAD ends up on a car that drives.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Education</dt><dd>M.Sc. in Mechanical Engineering, Linköping University, 2024 onwards</dd></div>
+        <div><dt>Right now</dt><dd>Head of composite production and teaching assistant</dd></div>
+        <div><dt>Languages</dt><dd>Swedish and English fluent, Arabic and Syriac conversational</dd></div>
+        <div><dt>Licences</dt><dd>Car, motorcycle and forklift licence A1–4, B1–4, D1</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<div class="shout"><div class="wrap"><p>Design it. <em>Simulate it.</em> <em>Build it.</em></p></div></div>
+<div class="band">
+  <img src="../img/nos.jpg" width="2000" height="1125" alt="Close-up of the formula car's nose in glossy carbon fibre with blue and red decals">
+  <div class="over"><div class="wrap"><p>The nose of LiU Formula Student's car, in carbon fibre. Photo from the rollout in May 2026.</p></div></div>
+</div>
+
+<section id="arbeten">
+  <div class="wrap sec">
+    <p class="label">Work</p>
+    <div>
+      <h2>What I have done in LiU Formula Student</h2>
+      <div class="works">
+        <article class="work">
+          <div><h3>Composite production</h3><p class="when">Head of production · 2026 onwards</p></div>
+          <div>
+            <p>I lead the production of all carbon fibre parts on the car. That means planning, prioritising and following up the work against competition deadlines, standardising our working methods and training team members so that the quality is consistent and repeatable.</p>
+            <ul class="tags"><li>Production planning</li><li>Quality assurance</li><li>Team leadership</li><li>Carbon fibre</li></ul>
+          </div>
+        </article>
+        <article class="work">
+          <div><h3>Rear wing</h3><p class="when">Design and manufacturing · last season</p></div>
+          <div>
+            <p>I designed the car's rear wing, created the geometry with advanced surface modelling in CATIA and then manufactured it in carbon fibre during the production phase.</p>
+            <ul class="tags"><li>CATIA surface modelling</li><li>CFD</li><li>Carbon fibre</li></ul>
+          </div>
+        </article>
+        <article class="work">
+          <div><h3>Aerodynamics around the wheels</h3><p class="when">Design and manufacturing · last season</p></div>
+          <div>
+            <p>The air around the wheels, tyres and suspension is one of the most complex flow regions on the car. I designed the aero parts there, optimised them iteratively with CFD for lower drag and higher downforce, and then built them myself.</p>
+            <ul class="tags"><li>CFD</li><li>CATIA</li><li>Carbon fibre</li></ul>
+          </div>
+        </article>
+        <article class="work">
+          <div><h3>Design options for the aero package</h3><p class="when">Ongoing · alongside production</p></div>
+          <div>
+            <p>Alongside the production work I develop design options for this year's aero package.</p>
+            <ul class="tags"><li>Aerodynamics</li><li>CAD</li></ul>
+          </div>
+        </article>
+        <article class="work">
+          <div><h3>Vehicle testing</h3><p class="when">Design engineer in the test team · 2024 to 2025</p></div>
+          <div>
+            <p>I planned and carried out full-vehicle tests to validate the car's performance and systems. I also designed test equipment for chassis testing and dimensioned it using FEM.</p>
+            <ul class="tags"><li>Vehicle testing</li><li>FEM</li><li>Design</li></ul>
+          </div>
+        </article>
+      </div>
+      <figure class="viewer">
+        <div class="stage"><img id="cfd-bild" src="../img/cfd-fram.webp" width="1500" height="1208" alt="CFD image of the formula car in a front three-quarter view, coloured by pressure coefficient"></div>
+        <div class="bar" role="group" aria-label="Choose CFD view">
+          <button type="button" id="vy-fram" aria-pressed="true" data-src="../img/cfd-fram.webp" data-alt="CFD image of the formula car in a front three-quarter view, coloured by pressure coefficient" data-cap="Pressure coefficient over the whole car. Red is high pressure and blue is low. The upper surfaces of the wings are red because the air pushes them down.">Front three-quarter</button>
+          <button type="button" id="vy-bak" aria-pressed="false" data-src="../img/cfd-bak.webp" data-alt="CFD image of the formula car in a rear three-quarter view, coloured by pressure coefficient" data-cap="Rear three-quarter view. This shows the rear wing elements, the rear wheels and the diffuser under the car.">Rear three-quarter</button>
+          <button type="button" id="vy-sida" aria-pressed="false" data-src="../img/cfd-sida.webp" data-alt="CFD image of the formula car from the side, coloured by pressure coefficient" data-cap="From the side. The pressure is highest on the nose and on the upper surfaces of the wings.">Side</button>
+          <button type="button" id="vy-ovan" aria-pressed="false" data-src="../img/cfd-ovan.webp" data-alt="CFD image of the formula car from above, coloured by pressure coefficient" data-cap="From above. The red on the wings is high pressure pushing the car towards the ground.">Top</button>
+          <button type="button" id="vy-under" aria-pressed="false" data-src="../img/cfd-under.webp" data-alt="CFD image of the underside of the formula car, coloured by pressure coefficient" data-cap="The underside. The blue areas are low pressure under the front wing and the floor. That is where a large part of the car's downforce comes from.">Underside</button>
+        </div>
+        <figcaption id="cfd-text">Pressure coefficient over the whole car. Red is high pressure and blue is low. The upper surfaces of the wings are red because the air pushes them down.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <img src="../img/rollout.jpg" width="1800" height="779" alt="The formula car's front wing, front wheel and nose in carbon fibre at the rollout">
+  <div class="over"><div class="wrap"><p>Front wing, front wheel and nose at the rollout in May 2026. Most of what you see is carbon fibre laid up by hand by the team.</p></div></div>
+</div>
+
+<section id="process">
+  <div class="wrap sec">
+    <p class="label">How a part is built</p>
+    <div>
+      <h2>From CAD surface to carbon fibre part</h2>
+      <p class="prose">An aero part only performs as the simulation promises if it is manufactured exactly as it was designed. That makes production a chain where every step has to be right.</p>
+      <ol class="process">
+        <li>Mould design<small>The mould is designed from the surface of the part</small></li>
+        <li>Milling<small>The mould is milled</small></li>
+        <li>Sanding and surface prep<small>The mould surface becomes the part surface</small></li>
+        <li>Layup<small>The carbon fibre is laid up layer by layer</small></li>
+        <li>Debulk<small>Air is pressed out between the layers</small></li>
+        <li>Curing<small>Under vacuum in an oven</small></li>
+        <li>Finish<small>Trimming and surface finish</small></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="undervisning">
+  <div class="wrap sec">
+    <p class="label">Teaching</p>
+    <div>
+      <h2>Teaching assistant at Linköping University</h2>
+      <div class="works">
+        <article class="work">
+          <div><h3>Advanced Production Processes and Systems</h3><p class="when">TMPR05 · master's level · since November 2026</p></div>
+          <div><p>I supervise master's students in the course's composite manufacturing sessions.</p></div>
+        </article>
+        <article class="work">
+          <div><h3>Fluid Mechanics and Heat Transfer</h3><p class="when">TMMV11 · from January 2027</p></div>
+          <div><p>Appointed teaching assistant in the course from the new year.</p></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vag">
+  <div class="wrap sec">
+    <p class="label">The road here</p>
+    <div>
+      <h2>Timeline</h2>
+      <dl class="timeline">
+        <div><dt>2026 onwards</dt><dd><strong>Teaching assistant</strong><span>Linköping University</span></dd></div>
+        <div><dt>2026 onwards</dt><dd><strong>Head of composite production</strong><span>LiU Formula Student</span></dd></div>
+        <div><dt>2025 onwards</dt><dd><strong>Design and production engineer, aerodynamics</strong><span>LiU Formula Student</span></dd></div>
+        <div><dt>2024 to 2025</dt><dd><strong>Design engineer, test team</strong><span>LiU Formula Student</span></dd></div>
+        <div><dt>2024 onwards</dt><dd><strong>M.Sc. in Mechanical Engineering</strong><span>Linköping University</span></dd></div>
+        <div><dt>2023 to 2024</dt><dd><strong>Administrator</strong><span>KFUM Örebro Basket</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="verktyg">
+  <div class="wrap sec">
+    <p class="label">Tools</p>
+    <div>
+      <h2>What I work with</h2>
+      <div class="tools">
+        <div><h3>Simulation and CAD</h3><ul><li>CFD analysis</li><li>FEM analysis</li><li>CATIA, surface modelling</li><li>Creo</li><li>SolidWorks</li><li>MATLAB and programming</li></ul></div>
+        <div><h3>Manufacturing and testing</h3><ul><li>Carbon fibre composites</li><li>Production planning</li><li>Quality assurance</li><li>Vehicle testing</li></ul></div>
+        <div><h3>Leadership</h3><ul><li>Team leadership</li><li>Training and supervision</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="intressen">
+  <div class="wrap sec">
+    <p class="label">Outside engineering</p>
+    <div>
+      <h2>Interests</h2>
+      <div class="works">
+        <article class="work">
+          <div><h3>Basketball</h3></div>
+          <div><p>I have been a referee and administrator at KFUM Örebro Basket, where I booked referees and venues, handled fees and kept in touch with opposing teams. That is where I learned to plan and prioritise.</p></div>
+        </article>
+        <article class="work">
+          <div><h3>Simracing</h3></div>
+          <div><p>I am building my own sim rig at home.</p></div>
+        </article>
+        <article class="work">
+          <div><h3>Motorcycling</h3></div>
+          <div><p>I have a motorcycle licence, and my interest in vehicles goes beyond the workshop.</p></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap sec">
+    <p class="label">Contact</p>
+    <div class="contact">
+      <h2>Get in touch</h2>
+      <div class="mail">
+        <code id="epost">gabrielkorkis.main@gmail.com</code>
+        <button class="btn" id="kopiera" type="button">Copy address</button>
+      </div>
+      <p><a href="https://www.linkedin.com/in/gabrielkorkis/">linkedin.com/in/gabrielkorkis</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Gabriel Korkis · Linköping</div></footer>
+
+<script>
+// Kopiera e-postadressen
+(function () {
+  var knapp = document.getElementById('kopiera'), adress = document.getElementById('epost');
+  knapp.addEventListener('click', function () {
+    function markera() { var r = document.createRange(); r.selectNodeContents(adress); var s = getSelection(); s.removeAllRanges(); s.addRange(r); knapp.textContent = 'Selected, copy with Ctrl+C'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(adress.textContent).then(function () { knapp.textContent = 'Copied'; }, markera);
+    } else { markera(); }
+  });
+})();
+
+// CFD-visare
+(function () {
+  var bild = document.getElementById('cfd-bild'), text = document.getElementById('cfd-text');
+  var knappar = document.querySelectorAll('.viewer button');
+  knappar.forEach(function (k) {
+    new Image().src = k.dataset.src;
+    k.addEventListener('click', function () {
+      knappar.forEach(function (x) { x.setAttribute('aria-pressed', x === k ? 'true' : 'false'); });
+      bild.style.opacity = 0;
+      setTimeout(function () { bild.src = k.dataset.src; bild.alt = k.dataset.alt; text.textContent = k.dataset.cap; bild.style.opacity = 1; }, 160);
+    });
+  });
+})();
+
+// Strömlinjer: potentialströmning kring en Joukowski-profil med Kutta-villkor.
+// Flödet räknas kring en cirkel i zeta-planet och avbildas till vingen med z = zeta + b²/zeta.
+// Profilen är spegelvänd som en bakvinge (lyftkraften pekar nedåt) och följer muspekaren.
+(function () {
+  var c = document.getElementById('flow'), ctx = c.getContext('2d'), head = c.parentElement;
+  var lines = [], shape = [], W = 0, H = 0, cx = 0, cy = 0, tx = 0, ty = 0, t = 0, raf = 0, dirty = true;
+  var b = 0, mx = 0, my = 0, R = 0, G = 0;
+  var AL = 0.19, ca = Math.cos(AL), sa = Math.sin(AL);
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var css = getComputedStyle(document.documentElement);
+  var FLOW = css.getPropertyValue('--flow').trim(), ACC = css.getPropertyValue('--accent').trim(),
+      HOT = css.getPropertyValue('--hot').trim(), INK = css.getPropertyValue('--ink').trim(), BG = css.getPropertyValue('--bg').trim();
+  function size() {
+    var r = c.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    W = r.width; H = r.height; c.width = W * d; c.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    var smal = W <= 720;
+    b = (smal ? Math.min(W * 0.56, 300) : Math.min(W * 0.3, H * 0.62, 380)) / 4;            // korda = ungefär 4b
+    mx = -0.11 * b; my = 0.16 * b;                        // tjocklek och välvning
+    R = Math.hypot(b - mx, my);
+    G = 2 * R * Math.sin(AL + Math.asin(my / R));         // cirkulation / 2π enligt Kutta-villkoret
+    shape = [];
+    for (var i = 0; i <= 140; i++) {
+      var th = i / 140 * Math.PI * 2, zx = mx + R * Math.cos(th), zy = my + R * Math.sin(th), m = b * b / (zx * zx + zy * zy);
+      var x = zx + zx * m, y = zy - zy * m;
+      shape.push(x * ca + y * sa, -x * sa + y * ca);
+    }
+    tx = cx = smal ? W * 0.6 : W * 0.74; ty = cy = smal ? 76 : H * 0.44; dirty = true;
+  }
+  function build() {
+    lines = [];
+    var gap = Math.max(13, H / 30), b2 = b * b;
+    for (var y0 = gap / 2 - Math.ceil(cy / gap) * gap; y0 + cy < H + gap; y0 += gap) {
+      // startpunkt vid vänsterkanten, omräknad till vingens koordinater och sedan till zeta-planet
+      var X = -cx, Y = y0, x = X * ca - Y * sa, y = X * sa + Y * ca;
+      var re = x * x - y * y - 4 * b2, im = 2 * x * y, mod = Math.hypot(re, im);
+      var sr = Math.sqrt((mod + re) / 2), si = (im < 0 ? -1 : 1) * Math.sqrt((mod - re) / 2);
+      if (sr * x + si * y < 0) { sr = -sr; si = -si; }
+      var zx = (x + sr) / 2, zy = (y + si) / 2, p = [];
+      for (var i = 0; i < 1600; i++) {
+        var m = b2 / (zx * zx + zy * zy); x = zx + zx * m; y = zy - zy * m;
+        X = x * ca + y * sa; Y = -x * sa + y * ca;
+        p.push(X + cx, Y + cy);
+        if (X > W - cx + 6) break;
+        var dx = zx - mx, dy = zy - my, d2 = dx * dx + dy * dy;
+        if (d2 < R * R * 1.0004) break;
+        // komplex hastighet W = e^{-ia} - R² e^{ia}/(zeta-mu)² + iG/(zeta-mu)
+        var qr = (dx * dx - dy * dy) / (d2 * d2), qi = -2 * dx * dy / (d2 * d2);
+        var wr = ca - R * R * (ca * qr - sa * qi) + G * dy / d2;
+        var wi = -sa - R * R * (ca * qi + sa * qr) + G * dx / d2;
+        var s = 3.5 / Math.max(0.3, Math.hypot(wr, wi));
+        zx += wr * s; zy -= wi * s;
+      }
+      if (p.length > 2) lines.push(p);
+    }
+    dirty = false;
+  }
+  function path(p) { ctx.beginPath(); ctx.moveTo(p[0], p[1]); for (var i = 2; i < p.length; i += 2) ctx.lineTo(p[i], p[i + 1]); ctx.stroke(); }
+  function draw() {
+    if (dirty) build();
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineWidth = 1; ctx.strokeStyle = FLOW; ctx.setLineDash([]);
+    lines.forEach(path);
+    ctx.lineWidth = 1.8; ctx.setLineDash([16, 170]);
+    lines.forEach(function (p, k) { if (k % 2) return; ctx.strokeStyle = k % 6 ? ACC : HOT; ctx.lineDashOffset = -t - k * 23; path(p); });
+    ctx.setLineDash([]);
+    // vingprofilen
+    ctx.beginPath(); ctx.moveTo(shape[0] + cx, shape[1] + cy);
+    for (var i = 2; i < shape.length; i += 2) ctx.lineTo(shape[i] + cx, shape[i + 1] + cy);
+    ctx.closePath(); ctx.fillStyle = BG; ctx.fill(); ctx.lineJoin = 'round'; ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.stroke();
+  }
+  function tick() {
+    t += 1.1;
+    var dx = tx - cx, dy = ty - cy;
+    if (Math.abs(dx) + Math.abs(dy) > 0.5) { cx += dx * 0.12; cy += dy * 0.12; dirty = true; }
+    draw(); raf = requestAnimationFrame(tick);
+  }
+  function start() { cancelAnimationFrame(raf); size(); draw(); if (!still) raf = requestAnimationFrame(tick); }
+  head.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse' || (e.clientX === 0 && e.clientY === 0)) return;
+    var r = c.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top;
+    if (still) { cx = tx; cy = ty; dirty = true; draw(); }
+  });
+  start();
+  addEventListener('resize', start);
+})();
+</script>
+</body>
+</html>
