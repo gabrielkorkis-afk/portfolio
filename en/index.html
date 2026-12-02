@@ -107,14 +107,27 @@ figure { margin: 0; }
 .duo img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border: 1px solid var(--line); }
 .duo img.topp { object-position: 50% 12%; }
 .duo figcaption { font-family: var(--mono); font-size: 0.75rem; line-height: 1.5; color: var(--muted); margin-top: 0.6rem; }
-.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 12rem; grid-auto-flow: dense; gap: 0.6rem; margin: 1.75rem 0 2.5rem; }
-.gallery figure { position: relative; overflow: hidden; background: var(--surface); }
-.gallery .tall { grid-row: span 2; }
-.gallery .wide { grid-column: span 2; }
-.gallery img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-.gallery figure:hover img { transform: scale(1.04); }
-.gallery figcaption { position: absolute; inset: auto 0 0 0; padding: 2rem 0.8rem 0.6rem; background: linear-gradient(transparent, rgba(5,7,9,0.88)); font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
-.gallery figcaption::before { content: ""; display: inline-block; width: 0.8rem; height: 2px; background: var(--accent); vertical-align: middle; margin-right: 0.5rem; }
+.panels { grid-column: 1 / -1; display: flex; gap: 4px; height: 34rem; margin-top: 0.5rem; }
+.panel { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; cursor: pointer; background: var(--surface); transition: flex-grow .55s cubic-bezier(.2,.7,.2,1); }
+.panel.open { flex-grow: 7; cursor: default; }
+.panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; filter: grayscale(0.7) brightness(0.5); transition: opacity .4s ease, filter .5s ease, transform .8s ease; }
+.panel img.on { opacity: 1; }
+.panel.open img { filter: none; }
+.panel:not(.open):hover img { filter: grayscale(0.2) brightness(0.75); transform: scale(1.04); }
+.panel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(5,7,9,0.9)); pointer-events: none; }
+.panel .vert { position: absolute; left: 50%; bottom: 1.1rem; z-index: 2; writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); font-family: var(--display); font-weight: 800; font-stretch: 118%; font-size: 1.05rem; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; transition: opacity .25s ease; }
+.panel.open .vert { opacity: 0; }
+.panel .info { position: absolute; inset: auto 0 0 0; z-index: 2; padding: 1.4rem 1.5rem; opacity: 0; transform: translateY(0.6rem); transition: opacity .35s ease .15s, transform .35s ease .15s; pointer-events: none; }
+.panel.open .info { opacity: 1; transform: none; pointer-events: auto; }
+.panel .info h3 { font-size: clamp(1.6rem, 3.4vw, 2.6rem); font-weight: 800; font-stretch: 120%; text-transform: uppercase; line-height: 1; }
+.panel .info h3::before { content: ""; display: block; width: 2.2rem; height: 3px; background: var(--hot); margin-bottom: 0.7rem; }
+.panel .info p { max-width: 26rem; margin-top: 0.5rem; color: #dbe2e8; }
+.panel .dots { display: flex; gap: 0.5rem; margin-top: 0.9rem; }
+.panel .dots button { width: 2.4rem; height: 1.6rem; padding: 0; border: 0; background: transparent; cursor: pointer; position: relative; }
+.panel .dots button::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; background: rgba(255,255,255,0.35); transition: background .2s; }
+.panel .dots button[aria-pressed="true"]::before { background: var(--accent); }
+.panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.col2 { grid-column: 2; }
 
 /* Process */
 .process { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); counter-reset: steg; }
@@ -152,13 +165,17 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
   .timeline div { grid-template-columns: minmax(0, 1fr); }
   .hero { padding-block: 9.5rem 2rem; }
   .viewer img { padding: 0.5rem; }
-  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 9.5rem; }
+  .panels { flex-direction: column; height: auto; }
+  .panel { flex: none; height: 3.6rem; transition: height .45s cubic-bezier(.2,.7,.2,1); }
+  .panel.open { height: 24rem; }
+  .panel .vert { writing-mode: horizontal-tb; transform: none; left: 1rem; bottom: 1.05rem; }
+  .col2 { grid-column: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .ticker div { animation: none; }
-  .work, .work::before, .viewer img, .gallery img { transition: none; }
-  .gallery figure:hover img { transform: none; }
+  .work, .work::before, .viewer img, .panel, .panel img, .panel .info, .panel .vert { transition: none; }
+  .panel:not(.open):hover img { transform: none; }
 }
 </style>
 </head>
@@ -355,27 +372,44 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
     <p class="label">Outside engineering</p>
     <div>
       <h2>Interests</h2>
-      <p class="prose">When I am not in the workshop I like to be outdoors: in the mountains with a tent, on my motorcycle, on the ski slope, or at a race track or an airfield.</p>
-      <div class="gallery">
-        <figure class="tall"><img src="../img/dal.jpg" width="1125" height="1400" alt="View from a mountain top over a deep valley with a river and steep rock walls" loading="lazy"><figcaption>Mountain hiking</figcaption></figure>
-        <figure class="wide"><img src="../img/talt.jpg" width="1400" height="788" alt="A tent on a mountain plateau at sunset with peaks in the background" loading="lazy"><figcaption>Camping in the mountains</figcaption></figure>
-        <figure class="tall"><img src="../img/mc.jpg" width="1101" height="1400" alt="A black motorcycle on a rear stand outside a workshop" loading="lazy"><figcaption>Motorcycling</figcaption></figure>
-        <figure class="wide"><img src="../img/fjallsjo.jpg" width="1400" height="788" alt="A small mountain lake on a ridge with peaks and clouds in the background" loading="lazy"><figcaption>Mountain hiking</figcaption></figure>
-        <figure class="tall"><img src="../img/carrera.jpg" width="1128" height="1400" alt="White race cars lined up in the paddock at a race track" loading="lazy"><figcaption>Motorsport</figcaption></figure>
-        <figure class="wide"><img src="../img/f35.jpg" width="1400" height="508" alt="A fighter jet parked on the apron at an air show" loading="lazy"><figcaption>Air show</figcaption></figure>
-        <figure class="tall"><img src="../img/skidor.jpg" width="984" height="1400" alt="A ski slope against the light with spruce trees and a view over a winter landscape" loading="lazy"><figcaption>Skiing</figcaption></figure>
-        <figure class="wide"><img src="../img/flygplan.jpg" width="1400" height="696" alt="A small white aircraft on the grass at an airfield" loading="lazy"><figcaption>Aviation</figcaption></figure>
-      </div>
-      <div class="works">
-        <article class="work">
-          <div><h3>Basketball</h3></div>
-          <div><p>I have been a referee and administrator at KFUM Örebro Basket, where I booked referees and venues, handled fees and kept in touch with opposing teams. That is where I learned to plan and prioritise.</p></div>
-        </article>
-        <article class="work">
-          <div><h3>Simracing</h3></div>
-          <div><p>I am building my own sim rig at home.</p></div>
-        </article>
-      </div>
+      <p class="prose">When I am not in the workshop I like to be outdoors. Pick an interest to see more.</p>
+    </div>
+    <div class="panels">
+        <div class="panel open" id="p-fjall" role="button" tabindex="0" aria-expanded="true">
+          <img class="on" src="../img/dal.jpg" width="1125" height="1400" alt="View from a mountain top over a deep valley with a river and steep rock walls" loading="lazy"><img src="../img/talt.jpg" width="1400" height="788" alt="A tent on a mountain plateau at sunset with peaks in the background" loading="lazy"><img src="../img/fjallsjo.jpg" width="1400" height="788" alt="A small mountain lake on a ridge with peaks and clouds in the background" loading="lazy">
+          <span class="vert" aria-hidden="true">Mountain hiking</span>
+          <div class="info"><h3>Mountain hiking</h3><p>Hiking with a tent and a backpack in the mountains.</p><div class="dots"><button type="button" id="p-fjall-bild-1" aria-pressed="true" aria-label="Image 1 of 3"></button><button type="button" id="p-fjall-bild-2" aria-pressed="false" aria-label="Image 2 of 3"></button><button type="button" id="p-fjall-bild-3" aria-pressed="false" aria-label="Image 3 of 3"></button></div></div>
+        </div>
+        <div class="panel" id="p-mc" role="button" tabindex="0" aria-expanded="false">
+          <img class="on" src="../img/mc.jpg" width="1101" height="1400" alt="A black motorcycle on a rear stand outside a workshop" loading="lazy">
+          <span class="vert" aria-hidden="true">Motorcycling</span>
+          <div class="info"><h3>Motorcycling</h3><p>I ride a motorcycle and like working on it myself.</p></div>
+        </div>
+        <div class="panel" id="p-motorsport" role="button" tabindex="0" aria-expanded="false">
+          <img class="on" src="../img/carrera.jpg" width="1128" height="1400" alt="White race cars lined up in the paddock at a race track" loading="lazy">
+          <span class="vert" aria-hidden="true">Motorsport</span>
+          <div class="info"><h3>Motorsport</h3><p>I like watching racing live at the track.</p></div>
+        </div>
+        <div class="panel" id="p-flyg" role="button" tabindex="0" aria-expanded="false">
+          <img class="on" src="../img/f35.jpg" width="1400" height="508" alt="A fighter jet parked on the apron at an air show" loading="lazy"><img src="../img/flygplan.jpg" width="1400" height="696" alt="A small white aircraft on the grass at an airfield" loading="lazy">
+          <span class="vert" aria-hidden="true">Aviation</span>
+          <div class="info"><h3>Aviation</h3><p>Aviation interests me, from air shows to light aircraft.</p><div class="dots"><button type="button" id="p-flyg-bild-1" aria-pressed="true" aria-label="Image 1 of 2"></button><button type="button" id="p-flyg-bild-2" aria-pressed="false" aria-label="Image 2 of 2"></button></div></div>
+        </div>
+        <div class="panel" id="p-skidor" role="button" tabindex="0" aria-expanded="false">
+          <img class="on" src="../img/skidor.jpg" width="984" height="1400" alt="A ski slope against the light with spruce trees and a view over a winter landscape" loading="lazy">
+          <span class="vert" aria-hidden="true">Skiing</span>
+          <div class="info"><h3>Skiing</h3><p>In winter I like to hit the ski slopes.</p></div>
+        </div>
+    </div>
+    <div class="works col2">
+      <article class="work">
+        <div><h3>Basketball</h3></div>
+        <div><p>I have been a referee and administrator at KFUM Örebro Basket, where I booked referees and venues, handled fees and kept in touch with opposing teams. That is where I learned to plan and prioritise.</p></div>
+      </article>
+      <article class="work">
+        <div><h3>Simracing</h3></div>
+        <div><p>I am building my own sim rig at home.</p></div>
+      </article>
     </div>
   </div>
 </section>
@@ -419,6 +453,28 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
       knappar.forEach(function (x) { x.setAttribute('aria-pressed', x === k ? 'true' : 'false'); });
       bild.style.opacity = 0;
       setTimeout(function () { bild.src = k.dataset.src; bild.alt = k.dataset.alt; text.textContent = k.dataset.cap; bild.style.opacity = 1; }, 160);
+    });
+  });
+})();
+
+// Intressen: paneler som öppnas, med bildbyte i paneler som har flera bilder
+(function () {
+  var paneler = document.querySelectorAll('.panel');
+  var hover = matchMedia('(hover: hover) and (min-width: 721px)').matches;
+  function öppna(p) {
+    paneler.forEach(function (x) { var på = x === p; x.classList.toggle('open', på); x.setAttribute('aria-expanded', på ? 'true' : 'false'); });
+  }
+  paneler.forEach(function (p) {
+    p.addEventListener('click', function () { öppna(p); });
+    if (hover) p.addEventListener('mouseenter', function () { öppna(p); });
+    p.addEventListener('keydown', function (e) { if (e.target === p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); öppna(p); } });
+    var bilder = p.querySelectorAll('img'), knappar = p.querySelectorAll('.dots button');
+    knappar.forEach(function (k, i) {
+      k.addEventListener('click', function (e) {
+        e.stopPropagation();
+        bilder.forEach(function (b, j) { b.classList.toggle('on', j === i); });
+        knappar.forEach(function (x, j) { x.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+      });
     });
   });
 })();
