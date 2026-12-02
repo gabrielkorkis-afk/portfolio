@@ -107,14 +107,15 @@ figure { margin: 0; }
 .duo img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border: 1px solid var(--line); }
 .duo img.topp { object-position: 50% 12%; }
 .duo figcaption { font-family: var(--mono); font-size: 0.75rem; line-height: 1.5; color: var(--muted); margin-top: 0.6rem; }
-.panels { grid-column: 1 / -1; display: flex; gap: 4px; height: 34rem; margin-top: 0.5rem; }
+.panelrader { grid-column: 1 / -1; display: grid; gap: 4px; margin-top: 0.5rem; }
+.panels { display: flex; gap: 4px; height: 31rem; }
 .panel { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; cursor: pointer; background: var(--surface); transition: flex-grow .55s cubic-bezier(.2,.7,.2,1); }
-.panel.open { flex-grow: 7; cursor: default; }
-.panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; filter: grayscale(0.7) brightness(0.5); transition: opacity .4s ease, filter .5s ease, transform .8s ease; }
+.panel.open { flex-grow: 4.5; cursor: default; }
+.panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; filter: grayscale(0.25) brightness(0.8); transition: opacity .9s ease, filter .5s ease, transform .8s ease; }
 .panel img.on { opacity: 1; }
 .panel.open img { filter: none; }
-.panel:not(.open):hover img { filter: grayscale(0.2) brightness(0.75); transform: scale(1.04); }
-.panel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(5,7,9,0.9)); pointer-events: none; }
+.panel:not(.open):hover img { filter: none; transform: scale(1.04); }
+.panel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 58%, rgba(5,7,9,0.82)); pointer-events: none; }
 .panel .vert { position: absolute; left: 50%; bottom: 1.1rem; z-index: 2; writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); font-family: var(--display); font-weight: 800; font-stretch: 118%; font-size: 1.05rem; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; transition: opacity .25s ease; }
 .panel.open .vert { opacity: 0; }
 .panel .info { position: absolute; inset: auto 0 0 0; z-index: 2; padding: 1.4rem 1.5rem; opacity: 0; transform: translateY(0.6rem); transition: opacity .35s ease .15s, transform .35s ease .15s; pointer-events: none; }
@@ -279,7 +280,7 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
         </figure>
         <figure>
           <img src="img/kolfiberyta.jpg" width="1219" height="1300" alt="Närbild på en blank kolfiberyta där vävens mönster syns tydligt" loading="lazy">
-          <figcaption>Ytfinish på en kolfiberdetalj. Vävens mönster syns genom den blanka ytan.</figcaption>
+          <figcaption>Den färdiga ytan på en kolfiberdetalj efter layup och härdning.</figcaption>
         </figure>
       </div>
       <figure class="viewer">
@@ -340,44 +341,14 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
   </div>
 </section>
 
-<section id="vag">
-  <div class="wrap sec">
-    <p class="label">Vägen hit</p>
-    <div>
-      <h2>Tidslinje</h2>
-      <dl class="timeline">
-        <div><dt>2026 och framåt</dt><dd><strong>Amanuens</strong><span>Linköpings universitet</span></dd></div>
-        <div><dt>2026 och framåt</dt><dd><strong>Produktionsledare, komposit</strong><span>LiU Formula Student</span></dd></div>
-        <div><dt>2025 och framåt</dt><dd><strong>Design- och produktionsingenjör, aerodynamik</strong><span>LiU Formula Student</span></dd></div>
-        <div><dt>2024 till 2025</dt><dd><strong>Designingenjör, testteam</strong><span>LiU Formula Student</span></dd></div>
-        <div><dt>2024 och framåt</dt><dd><strong>Civilingenjör i maskinteknik</strong><span>Linköpings universitet</span></dd></div>
-        <div><dt>2023 till 2024</dt><dd><strong>Administratör</strong><span>KFUM Örebro Basket</span></dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<section id="verktyg">
-  <div class="wrap sec">
-    <p class="label">Verktyg</p>
-    <div>
-      <h2>Det jag arbetar med</h2>
-      <div class="tools">
-        <div><h3>Beräkning och CAD</h3><ul><li>CFD-analys</li><li>FEM-analys</li><li>CATIA, ytmodellering</li><li>Creo</li><li>SolidWorks</li><li>MATLAB och programmering</li></ul></div>
-        <div><h3>Tillverkning och test</h3><ul><li>Kolfiberkomposit</li><li>Produktionsplanering</li><li>Kvalitetssäkring</li><li>Fordonstester</li></ul></div>
-        <div><h3>Ledarskap</h3><ul><li>Teamledning</li><li>Utbildning och handledning</li></ul></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="intressen">
   <div class="wrap sec">
     <p class="label">Utanför ingenjörsjobbet</p>
     <div>
       <h2>Intressen</h2>
-      <p class="prose">När jag inte är i verkstaden gör jag gärna något annat med händerna eller kroppen. Välj ett intresse för att se mer. Hemma bygger jag dessutom på en egen sim-rigg.</p>
+      <p class="prose">När jag inte är i verkstaden gör jag gärna något annat med händerna eller kroppen. Bilderna byter av sig själva, och du kan välja ett intresse för att stanna kvar. Hemma bygger jag dessutom på en egen sim-rigg.</p>
     </div>
+    <div class="panelrader">
     <div class="panels">
       <div class="panel open" id="p-flyg" role="button" tabindex="0" aria-expanded="true">
         <img class="on" src="img/cockpit.jpg" width="1431" height="1500" alt="Utsikt från förarplatsen i ett litet flygplan över en stad, med händerna på spaken" loading="lazy"><img style="object-position: 62% 50%" src="img/viggen.jpg" width="1500" height="1226" alt="En Saab 37 Viggen i splitterkamouflage på en flygdag" loading="lazy"><img src="img/flygplan.jpg" width="1400" height="696" alt="Ett vitt litet flygplan på gräs vid ett flygfält" loading="lazy">
@@ -399,7 +370,9 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
         <span class="vert" aria-hidden="true">Motorsport</span>
         <div class="info"><h3>Motorsport</h3><p>Jag följer gärna racing på plats vid banan.</p></div>
       </div>
-      <div class="panel" id="p-vinter" role="button" tabindex="0" aria-expanded="false">
+    </div>
+    <div class="panels">
+      <div class="panel open" id="p-vinter" role="button" tabindex="0" aria-expanded="true">
         <img class="on" src="img/skidor.jpg" width="984" height="1400" alt="En skidbacke i motljus med granar och utsikt över ett vinterlandskap" loading="lazy"><img src="img/snowboard.jpg" width="720" height="704" alt="En snowboard i snön sedd uppifrån" loading="lazy">
         <span class="vert" aria-hidden="true">Snowboard</span>
         <div class="info"><h3>Snowboard</h3><p>På vintern blir det gärna backen.</p><div class="dots"><button type="button" id="p-vinter-bild-1" aria-pressed="true" aria-label="Bild 1 av 2"></button><button type="button" id="p-vinter-bild-2" aria-pressed="false" aria-label="Bild 2 av 2"></button></div></div>
@@ -419,6 +392,38 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
         <span class="vert" aria-hidden="true">Resor</span>
         <div class="info"><h3>Resor</h3><p>Barcelona och Gaudís byggnader.</p><div class="dots"><button type="button" id="p-resor-bild-1" aria-pressed="true" aria-label="Bild 1 av 2"></button><button type="button" id="p-resor-bild-2" aria-pressed="false" aria-label="Bild 2 av 2"></button></div></div>
       </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section id="verktyg">
+  <div class="wrap sec">
+    <p class="label">Verktyg</p>
+    <div>
+      <h2>Det jag arbetar med</h2>
+      <div class="tools">
+        <div><h3>Beräkning och CAD</h3><ul><li>CFD-analys</li><li>FEM-analys</li><li>CATIA, ytmodellering</li><li>Creo</li><li>SolidWorks</li><li>MATLAB och programmering</li></ul></div>
+        <div><h3>Tillverkning och test</h3><ul><li>Kolfiberkomposit</li><li>Produktionsplanering</li><li>Kvalitetssäkring</li><li>Fordonstester</li></ul></div>
+        <div><h3>Ledarskap</h3><ul><li>Teamledning</li><li>Utbildning och handledning</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vag">
+  <div class="wrap sec">
+    <p class="label">Vägen hit</p>
+    <div>
+      <h2>Tidslinje</h2>
+      <dl class="timeline">
+        <div><dt>2026 och framåt</dt><dd><strong>Amanuens</strong><span>Linköpings universitet</span></dd></div>
+        <div><dt>2026 och framåt</dt><dd><strong>Produktionsledare, komposit</strong><span>LiU Formula Student</span></dd></div>
+        <div><dt>2025 och framåt</dt><dd><strong>Design- och produktionsingenjör, aerodynamik</strong><span>LiU Formula Student</span></dd></div>
+        <div><dt>2024 till 2025</dt><dd><strong>Designingenjör, testteam</strong><span>LiU Formula Student</span></dd></div>
+        <div><dt>2024 och framåt</dt><dd><strong>Civilingenjör i maskinteknik</strong><span>Linköpings universitet</span></dd></div>
+        <div><dt>2023 till 2024</dt><dd><strong>Administratör</strong><span>KFUM Örebro Basket</span></dd></div>
+      </dl>
     </div>
   </div>
 </section>
@@ -466,25 +471,47 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
   });
 })();
 
-// Intressen: paneler som öppnas, med bildbyte i paneler som har flera bilder
+// Intressen: två rader med paneler. En panel per rad är öppen. Bilderna byter av sig själva:
+// först bilderna i den öppna panelen, sedan nästa panel. Bytet pausar när man pekar på raden
+// eller själv har valt något.
 (function () {
-  var paneler = document.querySelectorAll('.panel');
+  var lugn = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hover = matchMedia('(hover: hover) and (min-width: 721px)').matches;
-  function öppna(p) {
-    paneler.forEach(function (x) { var på = x === p; x.classList.toggle('open', på); x.setAttribute('aria-expanded', på ? 'true' : 'false'); });
-  }
-  paneler.forEach(function (p) {
-    p.addEventListener('click', function () { öppna(p); });
-    if (hover) p.addEventListener('mouseenter', function () { öppna(p); });
-    p.addEventListener('keydown', function (e) { if (e.target === p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); öppna(p); } });
-    var bilder = p.querySelectorAll('img'), knappar = p.querySelectorAll('.dots button');
-    knappar.forEach(function (k, i) {
-      k.addEventListener('click', function (e) {
-        e.stopPropagation();
-        bilder.forEach(function (b, j) { b.classList.toggle('on', j === i); });
-        knappar.forEach(function (x, j) { x.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+  document.querySelectorAll('.panels').forEach(function (rad, radnr) {
+    var paneler = Array.prototype.slice.call(rad.querySelectorAll('.panel'));
+    var pausTill = 0, pekar = false, synlig = false;
+    function visaBild(p, i) {
+      p.querySelectorAll('img').forEach(function (b, j) { b.classList.toggle('on', j === i); });
+      p.querySelectorAll('.dots button').forEach(function (x, j) { x.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+      p.dataset.bild = i;
+    }
+    function öppna(p) {
+      paneler.forEach(function (x) { var på = x === p; x.classList.toggle('open', på); x.setAttribute('aria-expanded', på ? 'true' : 'false'); });
+    }
+    function paus() { pausTill = Date.now() + 15000; }
+    paneler.forEach(function (p) {
+      p.dataset.bild = 0;
+      p.addEventListener('click', function () { öppna(p); paus(); });
+      if (hover) p.addEventListener('mouseenter', function () { öppna(p); });
+      p.addEventListener('keydown', function (e) { if (e.target === p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); öppna(p); paus(); } });
+      p.querySelectorAll('.dots button').forEach(function (k, i) {
+        k.addEventListener('click', function (e) { e.stopPropagation(); visaBild(p, i); paus(); });
       });
     });
+    rad.addEventListener('mouseenter', function () { pekar = true; });
+    rad.addEventListener('mouseleave', function () { pekar = false; });
+    if (lugn) return;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (t) { synlig = t[0].isIntersecting; }, { threshold: 0.3 }).observe(rad); else synlig = true;
+    function nästa() {
+      if (!synlig || pekar || Date.now() < pausTill || document.hidden) return;
+      var i = paneler.findIndex(function (x) { return x.classList.contains('open'); });
+      var p = paneler[i], antal = p.querySelectorAll('img').length, bild = +p.dataset.bild;
+      if (bild + 1 < antal) { visaBild(p, bild + 1); return; }
+      var ny = paneler[(i + 1) % paneler.length];
+      visaBild(ny, 0); öppna(ny);
+      setTimeout(function () { visaBild(p, 0); }, 700);
+    }
+    setTimeout(function () { setInterval(nästa, 4200); }, radnr * 2100);
   });
 })();
 
