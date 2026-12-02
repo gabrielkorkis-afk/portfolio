@@ -479,17 +479,17 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
   });
 })();
 
-// Intressen: två rader med paneler, en öppen per rad. Bilderna byter av sig själva i en slinga
-// som en orm: första raden från vänster till höger, sedan andra raden från höger till vänster,
+// Intressen: två rader med paneler, en öppen per rad. Bilderna byter av sig själva i en slinga:
+// första raden från vänster till höger, sedan andra raden från vänster till höger,
 // och alla bilder i en panel visas innan nästa öppnas. Med muspekaren över en panel pausar
 // slingan och bara den panelens bilder byter. Efter ett eget klick pausar slingan en stund.
 (function () {
   var lugn = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hover = matchMedia('(hover: hover) and (min-width: 721px)').matches;
   var ordning = [];
-  document.querySelectorAll('.panels').forEach(function (rad, i) {
+  document.querySelectorAll('.panels').forEach(function (rad) {
     var p = Array.prototype.slice.call(rad.querySelectorAll('.panel'));
-    ordning = ordning.concat(i % 2 ? p.reverse() : p);
+    ordning = ordning.concat(p);
   });
   var pos = 0, under = null, pausTill = 0, synlig = false;
   function visaBild(p, i) {
