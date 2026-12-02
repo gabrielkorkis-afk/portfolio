@@ -364,7 +364,7 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
         <div class="info"><h3>Basketball</h3><p>I have been a referee and administrator at KFUM Örebro Basket, and I like watching games live.</p></div>
       </div>
       <div class="panel" id="p-golf" role="button" tabindex="0" aria-expanded="false">
-        <img class="on" src="../img/golf.jpg" width="1440" height="1126" alt="A red golf bag on a trolley on the grass by a tee" loading="lazy">
+        <img class="on" style="object-position: 50% 0%" src="../img/golf.jpg" width="1440" height="1318" alt="Three golfers at a tee in a pine forest, with a red golf bag in the foreground" loading="lazy">
         <span class="vert" aria-hidden="true">Golf</span>
         <div class="info"><h3>Golf</h3><p>A round of golf when the weather allows.</p></div>
       </div>
@@ -472,14 +472,14 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
 })();
 
 // Intressen: två rader med paneler. En panel per rad är öppen. Bilderna byter av sig själva:
-// först bilderna i den öppna panelen, sedan nästa panel. Bytet pausar när man pekar på raden
-// eller själv har valt något.
+// först bilderna i den öppna panelen, sedan nästa panel. Med muspekaren över en panel stannar
+// raden kvar där och panelens bilder byter fortare. Efter ett eget val pausar bytet en stund.
 (function () {
   var lugn = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hover = matchMedia('(hover: hover) and (min-width: 721px)').matches;
   document.querySelectorAll('.panels').forEach(function (rad, radnr) {
     var paneler = Array.prototype.slice.call(rad.querySelectorAll('.panel'));
-    var pausTill = 0, pekar = false, synlig = false;
+    var pausTill = 0, pekar = false, synlig = false, under = null;
     function visaBild(p, i) {
       p.querySelectorAll('img').forEach(function (b, j) { b.classList.toggle('on', j === i); });
       p.querySelectorAll('.dots button').forEach(function (x, j) { x.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
@@ -492,14 +492,14 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
     paneler.forEach(function (p) {
       p.dataset.bild = 0;
       p.addEventListener('click', function () { öppna(p); paus(); });
-      if (hover) p.addEventListener('mouseenter', function () { öppna(p); });
+      if (hover) p.addEventListener('mouseenter', function () { öppna(p); under = p; });
       p.addEventListener('keydown', function (e) { if (e.target === p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); öppna(p); paus(); } });
       p.querySelectorAll('.dots button').forEach(function (k, i) {
         k.addEventListener('click', function (e) { e.stopPropagation(); visaBild(p, i); paus(); });
       });
     });
     rad.addEventListener('mouseenter', function () { pekar = true; });
-    rad.addEventListener('mouseleave', function () { pekar = false; });
+    rad.addEventListener('mouseleave', function () { pekar = false; under = null; });
     if (lugn) return;
     if ('IntersectionObserver' in window) new IntersectionObserver(function (t) { synlig = t[0].isIntersecting; }, { threshold: 0.3 }).observe(rad); else synlig = true;
     function nästa() {
@@ -512,6 +512,12 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
       setTimeout(function () { visaBild(p, 0); }, 700);
     }
     setTimeout(function () { setInterval(nästa, 4200); }, radnr * 2100);
+    // med muspekaren över en panel byter dess bilder fortare
+    setInterval(function () {
+      if (!under || Date.now() < pausTill) return;
+      var antal = under.querySelectorAll('img').length;
+      if (antal > 1) visaBild(under, (+under.dataset.bild + 1) % antal);
+    }, 1700);
   });
 })();
 
