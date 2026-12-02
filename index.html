@@ -277,6 +277,10 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
           <img src="img/ram.jpg" width="1400" height="1054" alt="Formelbilens stålrörsram, nylackerad i ljusblått i en sprutbox" loading="lazy">
           <figcaption>Bilens stålrörsram, nylackerad i sprutboxen.</figcaption>
         </figure>
+        <figure>
+          <img src="img/kolfiberyta.jpg" width="1219" height="1300" alt="Närbild på en blank kolfiberyta där vävens mönster syns tydligt" loading="lazy">
+          <figcaption>Ytfinish på en kolfiberdetalj. Vävens mönster syns genom den blanka ytan.</figcaption>
+        </figure>
       </div>
       <figure class="viewer">
         <div class="stage"><img id="cfd-bild" src="img/cfd-fram.webp" width="1500" height="1208" alt="CFD-bild av formelbilen snett framifrån, färgad efter tryckkoefficient"></div>
@@ -372,44 +376,49 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
     <p class="label">Utanför ingenjörsjobbet</p>
     <div>
       <h2>Intressen</h2>
-      <p class="prose">När jag inte är i verkstaden är jag gärna ute. Välj ett intresse för att se mer.</p>
+      <p class="prose">När jag inte är i verkstaden gör jag gärna något annat med händerna eller kroppen. Välj ett intresse för att se mer. Hemma bygger jag dessutom på en egen sim-rigg.</p>
     </div>
     <div class="panels">
-        <div class="panel open" id="p-fjall" role="button" tabindex="0" aria-expanded="true">
-          <img class="on" src="img/dal.jpg" width="1125" height="1400" alt="Utsikt från en fjälltopp över en djup dal med en älv och branta bergväggar" loading="lazy"><img src="img/talt.jpg" width="1400" height="788" alt="Ett tält på en fjällhed i solnedgång med berg i bakgrunden" loading="lazy"><img src="img/fjallsjo.jpg" width="1400" height="788" alt="En liten fjällsjö på en höjd med bergstoppar och moln i bakgrunden" loading="lazy">
-          <span class="vert" aria-hidden="true">Fjällvandring</span>
-          <div class="info"><h3>Fjällvandring</h3><p>Vandring med tält och ryggsäck i fjällen.</p><div class="dots"><button type="button" id="p-fjall-bild-1" aria-pressed="true" aria-label="Bild 1 av 3"></button><button type="button" id="p-fjall-bild-2" aria-pressed="false" aria-label="Bild 2 av 3"></button><button type="button" id="p-fjall-bild-3" aria-pressed="false" aria-label="Bild 3 av 3"></button></div></div>
-        </div>
-        <div class="panel" id="p-mc" role="button" tabindex="0" aria-expanded="false">
-          <img class="on" src="img/mc.jpg" width="1101" height="1400" alt="En svart motorcykel på ett bakhjulsstöd utanför en verkstad" loading="lazy">
-          <span class="vert" aria-hidden="true">Motorcykel</span>
-          <div class="info"><h3>Motorcykel</h3><p>Jag kör motorcykel och mekar gärna med den själv.</p></div>
-        </div>
-        <div class="panel" id="p-motorsport" role="button" tabindex="0" aria-expanded="false">
-          <img class="on" src="img/carrera.jpg" width="1128" height="1400" alt="Vita racerbilar uppställda i depån på en racerbana" loading="lazy">
-          <span class="vert" aria-hidden="true">Motorsport</span>
-          <div class="info"><h3>Motorsport</h3><p>Jag följer gärna racing på plats vid banan.</p></div>
-        </div>
-        <div class="panel" id="p-flyg" role="button" tabindex="0" aria-expanded="false">
-          <img class="on" src="img/f35.jpg" width="1400" height="508" alt="Ett stridsflygplan uppställt på plattan under en flygdag" loading="lazy"><img style="object-position: 62% 50%" src="img/viggen.jpg" width="1500" height="1226" alt="En Saab 37 Viggen i splitterkamouflage på en flygdag" loading="lazy"><img src="img/flygplan.jpg" width="1400" height="696" alt="Ett vitt litet flygplan på gräs vid ett flygfält" loading="lazy">
-          <span class="vert" aria-hidden="true">Flyg</span>
-          <div class="info"><h3>Flyg</h3><p>Flyg intresserar mig, från flygdagar till småflyg.</p><div class="dots"><button type="button" id="p-flyg-bild-1" aria-pressed="true" aria-label="Bild 1 av 3"></button><button type="button" id="p-flyg-bild-2" aria-pressed="false" aria-label="Bild 2 av 3"></button><button type="button" id="p-flyg-bild-3" aria-pressed="false" aria-label="Bild 3 av 3"></button></div></div>
-        </div>
-        <div class="panel" id="p-skidor" role="button" tabindex="0" aria-expanded="false">
-          <img class="on" src="img/skidor.jpg" width="984" height="1400" alt="En skidbacke i motljus med granar och utsikt över ett vinterlandskap" loading="lazy">
-          <span class="vert" aria-hidden="true">Skidåkning</span>
-          <div class="info"><h3>Skidåkning</h3><p>På vintern blir det gärna skidbacken.</p></div>
-        </div>
-    </div>
-    <div class="works col2">
-      <article class="work">
-        <div><h3>Basket</h3></div>
-        <div><p>Jag har varit domare och administratör i KFUM Örebro Basket, där jag bokade domare och hallar, skötte arvoden och höll kontakten med motståndarlag. Det var där jag lärde mig planera och prioritera.</p></div>
-      </article>
-      <article class="work">
-        <div><h3>Simracing</h3></div>
-        <div><p>Jag bygger på en egen sim-rigg hemma.</p></div>
-      </article>
+      <div class="panel open" id="p-flyg" role="button" tabindex="0" aria-expanded="true">
+        <img class="on" src="img/cockpit.jpg" width="1431" height="1500" alt="Utsikt från förarplatsen i ett litet flygplan över en stad, med händerna på spaken" loading="lazy"><img style="object-position: 62% 50%" src="img/viggen.jpg" width="1500" height="1226" alt="En Saab 37 Viggen i splitterkamouflage på en flygdag" loading="lazy"><img src="img/flygplan.jpg" width="1400" height="696" alt="Ett vitt litet flygplan på gräs vid ett flygfält" loading="lazy">
+        <span class="vert" aria-hidden="true">Flyg</span>
+        <div class="info"><h3>Flyg</h3><p>Flyg intresserar mig, både från marken och från förarplatsen.</p><div class="dots"><button type="button" id="p-flyg-bild-1" aria-pressed="true" aria-label="Bild 1 av 3"></button><button type="button" id="p-flyg-bild-2" aria-pressed="false" aria-label="Bild 2 av 3"></button><button type="button" id="p-flyg-bild-3" aria-pressed="false" aria-label="Bild 3 av 3"></button></div></div>
+      </div>
+      <div class="panel" id="p-fjall" role="button" tabindex="0" aria-expanded="false">
+        <img class="on" src="img/dal.jpg" width="1125" height="1400" alt="Utsikt från en fjälltopp över en djup dal med en älv och branta bergväggar" loading="lazy"><img src="img/talt.jpg" width="1400" height="788" alt="Ett tält på en fjällhed i solnedgång med berg i bakgrunden" loading="lazy"><img src="img/fjallsjo.jpg" width="1400" height="788" alt="En liten fjällsjö på en höjd med bergstoppar och moln i bakgrunden" loading="lazy">
+        <span class="vert" aria-hidden="true">Fjällvandring</span>
+        <div class="info"><h3>Fjällvandring</h3><p>Vandring med tält och ryggsäck i fjällen.</p><div class="dots"><button type="button" id="p-fjall-bild-1" aria-pressed="true" aria-label="Bild 1 av 3"></button><button type="button" id="p-fjall-bild-2" aria-pressed="false" aria-label="Bild 2 av 3"></button><button type="button" id="p-fjall-bild-3" aria-pressed="false" aria-label="Bild 3 av 3"></button></div></div>
+      </div>
+      <div class="panel" id="p-mc" role="button" tabindex="0" aria-expanded="false">
+        <img class="on" src="img/mc.jpg" width="1101" height="1400" alt="En svart motorcykel på ett bakhjulsstöd utanför en verkstad" loading="lazy">
+        <span class="vert" aria-hidden="true">Motorcykel</span>
+        <div class="info"><h3>Motorcykel</h3><p>Jag kör motorcykel och mekar gärna med den själv.</p></div>
+      </div>
+      <div class="panel" id="p-motorsport" role="button" tabindex="0" aria-expanded="false">
+        <img class="on" src="img/carrera.jpg" width="1128" height="1400" alt="Vita racerbilar uppställda i depån på en racerbana" loading="lazy">
+        <span class="vert" aria-hidden="true">Motorsport</span>
+        <div class="info"><h3>Motorsport</h3><p>Jag följer gärna racing på plats vid banan.</p></div>
+      </div>
+      <div class="panel" id="p-vinter" role="button" tabindex="0" aria-expanded="false">
+        <img class="on" src="img/skidor.jpg" width="984" height="1400" alt="En skidbacke i motljus med granar och utsikt över ett vinterlandskap" loading="lazy"><img src="img/snowboard.jpg" width="720" height="704" alt="En snowboard i snön sedd uppifrån" loading="lazy">
+        <span class="vert" aria-hidden="true">Snowboard</span>
+        <div class="info"><h3>Snowboard</h3><p>På vintern blir det gärna backen.</p><div class="dots"><button type="button" id="p-vinter-bild-1" aria-pressed="true" aria-label="Bild 1 av 2"></button><button type="button" id="p-vinter-bild-2" aria-pressed="false" aria-label="Bild 2 av 2"></button></div></div>
+      </div>
+      <div class="panel" id="p-basket" role="button" tabindex="0" aria-expanded="false">
+        <img class="on" src="img/basket.jpg" width="1080" height="1277" alt="En basketmatch i en stor arena sedd från golvnivå" loading="lazy">
+        <span class="vert" aria-hidden="true">Basket</span>
+        <div class="info"><h3>Basket</h3><p>Jag har varit domare och administratör i KFUM Örebro Basket, och ser gärna matcher på plats.</p></div>
+      </div>
+      <div class="panel" id="p-golf" role="button" tabindex="0" aria-expanded="false">
+        <img class="on" src="img/golf.jpg" width="1440" height="1126" alt="En röd golfbag på en golfvagn på en gräsmatta vid ett utslag" loading="lazy">
+        <span class="vert" aria-hidden="true">Golf</span>
+        <div class="info"><h3>Golf</h3><p>En runda golf när vädret tillåter.</p></div>
+      </div>
+      <div class="panel" id="p-resor" role="button" tabindex="0" aria-expanded="false">
+        <img class="on" src="img/sagrada.jpg" width="1500" height="845" alt="Sagrada Família i Barcelona sedd mellan träden" loading="lazy"><img src="img/batllo.jpg" width="1500" height="1439" alt="Fasaden på Casa Batlló i Barcelona med sitt fjälliga tak" loading="lazy">
+        <span class="vert" aria-hidden="true">Resor</span>
+        <div class="info"><h3>Resor</h3><p>Barcelona och Gaudís byggnader.</p><div class="dots"><button type="button" id="p-resor-bild-1" aria-pressed="true" aria-label="Bild 1 av 2"></button><button type="button" id="p-resor-bild-2" aria-pressed="false" aria-label="Bild 2 av 2"></button></div></div>
+      </div>
     </div>
   </div>
 </section>
