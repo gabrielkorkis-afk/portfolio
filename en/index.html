@@ -104,15 +104,20 @@ figure { margin: 0; }
 
 /* Bildpar och galleri */
 .duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
-.duo img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border: 1px solid var(--line); }
-.duo img.topp { object-position: 50% 12%; }
+.duo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--line); }
 .duo figcaption { font-family: var(--mono); font-size: 0.75rem; line-height: 1.5; color: var(--muted); margin-top: 0.6rem; }
 .panelrader { grid-column: 1 / -1; display: grid; gap: 4px; margin-top: 0.5rem; }
-.panels { display: flex; gap: 4px; height: 31rem; }
+.panels { display: flex; gap: 4px; height: 35rem; }
 .panel { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; cursor: pointer; background: var(--surface); transition: flex-grow .55s cubic-bezier(.2,.7,.2,1); }
-.panel.open { flex-grow: 4.5; cursor: default; }
+.panel.open { flex-grow: 3; cursor: default; }
 .panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; filter: grayscale(0.25) brightness(0.8); transition: opacity .9s ease, filter .5s ease, transform .8s ease; }
 .panel img.on { opacity: 1; }
+/* öppen panel visar hela bilden, över en suddig kopia av samma bild */
+.panel .bg { position: absolute; inset: -40px; background-size: cover; background-position: center; filter: blur(26px) brightness(0.45); opacity: 0; transition: opacity .5s ease; }
+.panel.open .bg { opacity: 1; }
+.panel.open img.on { object-fit: contain; animation: visa .55s ease; }
+@keyframes visa { from { opacity: 0; } }
+.panel:not(.open) img.v-golf { object-position: 80% 50%; }
 .panel.open img { filter: none; }
 .panel:not(.open):hover img { filter: none; transform: scale(1.04); }
 .panel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 58%, rgba(5,7,9,0.82)); pointer-events: none; }
@@ -175,7 +180,8 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .ticker div { animation: none; }
-  .work, .work::before, .viewer img, .panel, .panel img, .panel .info, .panel .vert { transition: none; }
+  .work, .work::before, .viewer img, .panel, .panel img, .panel .info, .panel .vert, .panel .bg { transition: none; }
+  .panel.open img.on { animation: none; }
   .panel:not(.open):hover img { transform: none; }
 }
 </style>
@@ -187,7 +193,7 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
     <div class="hero">
       <p class="label">Portfolio · Mechanical Engineering · Linköping</p>
       <h1>Gabriel<br><span>Korkis</span></h1>
-      <p class="lead">I lead the composite production in LiU Formula Student, and I designed and built the car's rear wing in carbon fibre. Alongside that I study Mechanical Engineering at Linköping University and work as a teaching assistant.</p>
+      <p class="lead">I'm Gabriel, and I study Mechanical Engineering at Linköping University. I want to understand how things work and then build them with my own hands, whether it is a carbon fibre rear wing or my own motorcycle. In my spare time you will find me in the mountains, at a race track or at an airfield.</p>
       <div class="links">
         <a class="btn primary" href="#arbeten">See my work</a>
         <a class="btn" href="https://www.linkedin.com/in/gabrielkorkis/">LinkedIn</a>
@@ -271,15 +277,15 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
       </div>
       <div class="duo">
         <figure>
-          <img class="topp" src="../img/bil-bak.jpg" width="1145" height="1400" alt="The formula car seen from behind with rear wing, rear wheels and suspension" loading="lazy">
-          <figcaption>Rear wing and rear suspension up close, in the paddock.</figcaption>
+          <img src="../img/bil-bak.jpg" width="1198" height="1500" alt="The formula car seen from behind with rear wing, rear wheels and suspension" loading="lazy">
+          <figcaption>The car from behind in the paddock, with the rear wing and the rear suspension.</figcaption>
         </figure>
         <figure>
-          <img src="../img/ram.jpg" width="1400" height="1054" alt="The formula car's steel tube frame, freshly painted light blue in a spray booth" loading="lazy">
+          <img src="../img/ram.jpg" width="1200" height="1500" alt="The formula car's steel tube frame, freshly painted light blue in a spray booth" loading="lazy">
           <figcaption>The car's steel tube frame, freshly painted in the spray booth.</figcaption>
         </figure>
         <figure>
-          <img src="../img/kolfiberyta.jpg" width="1219" height="1300" alt="Close-up of a glossy carbon fibre surface with the weave pattern clearly visible" loading="lazy">
+          <img src="../img/kolfiberyta.jpg" width="1201" height="1500" alt="Close-up of a glossy carbon fibre surface with the weave pattern clearly visible" loading="lazy">
           <figcaption>The finished surface of a carbon fibre part after layup and curing.</figcaption>
         </figure>
       </div>
@@ -332,48 +338,79 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
     <div class="panelrader">
     <div class="panels">
       <div class="panel open" id="p-flyg" role="button" tabindex="0" aria-expanded="true">
-        <img class="on" src="../img/cockpit.jpg" width="1431" height="1500" alt="View from the pilot seat of a small aircraft over a city, with hands on the stick" loading="lazy"><img src="../img/flygdrakt.jpg" width="984" height="840" alt="Gabriel in a flight suit and helmet in front of a projected image of a yellow aircraft with the Saab logo" loading="lazy"><img style="object-position: 62% 50%" src="../img/viggen.jpg" width="1500" height="1226" alt="A Saab 37 Viggen in splinter camouflage at an air show" loading="lazy"><img src="../img/flygplan.jpg" width="1400" height="696" alt="A small white aircraft on the grass at an airfield" loading="lazy">
+        <div class="bg" aria-hidden="true"></div><img class="on" src="../img/cockpit.jpg" width="1206" height="1500" alt="View from the pilot seat of a small aircraft over a city, with hands on the stick" loading="lazy"><img src="../img/flygdrakt.jpg" width="1500" height="1125" alt="Gabriel in a flight suit and helmet in front of a projected image of a yellow aircraft with the Saab logo" loading="lazy"><img src="../img/viggen.jpg" width="1500" height="1137" alt="A Saab 37 Viggen in splinter camouflage at an air show" loading="lazy"><img src="../img/flygplan.jpg" width="1500" height="1119" alt="A small white aircraft on the grass at an airfield" loading="lazy">
         <span class="vert" aria-hidden="true">Aviation</span>
         <div class="info"><h3>Aviation</h3><p>Aviation interests me, both from the ground and from the pilot seat.</p><div class="dots"><button type="button" id="p-flyg-bild-1" aria-pressed="true" aria-label="Image 1 of 4"></button><button type="button" id="p-flyg-bild-2" aria-pressed="false" aria-label="Image 2 of 4"></button><button type="button" id="p-flyg-bild-3" aria-pressed="false" aria-label="Image 3 of 4"></button><button type="button" id="p-flyg-bild-4" aria-pressed="false" aria-label="Image 4 of 4"></button></div></div>
       </div>
       <div class="panel" id="p-fjall" role="button" tabindex="0" aria-expanded="false">
-        <img class="on" src="../img/dal.jpg" width="1125" height="1400" alt="View from a mountain top over a deep valley with a river and steep rock walls" loading="lazy"><img src="../img/talt.jpg" width="1400" height="788" alt="A tent on a mountain plateau at sunset with peaks in the background" loading="lazy"><img src="../img/fjallsjo.jpg" width="1400" height="788" alt="A small mountain lake on a ridge with peaks and clouds in the background" loading="lazy">
+        <div class="bg" aria-hidden="true"></div><img class="on" src="../img/dal.jpg" width="1206" height="1500" alt="View from a mountain top over a deep valley with a river and steep rock walls" loading="lazy"><img src="../img/talt.jpg" width="1500" height="845" alt="A tent on a mountain plateau at sunset with peaks in the background" loading="lazy"><img src="../img/fjallsjo.jpg" width="1500" height="844" alt="A small mountain lake on a ridge with peaks and clouds in the background" loading="lazy">
         <span class="vert" aria-hidden="true">Mountain hiking</span>
         <div class="info"><h3>Mountain hiking</h3><p>Hiking with a tent and a backpack in the mountains.</p><div class="dots"><button type="button" id="p-fjall-bild-1" aria-pressed="true" aria-label="Image 1 of 3"></button><button type="button" id="p-fjall-bild-2" aria-pressed="false" aria-label="Image 2 of 3"></button><button type="button" id="p-fjall-bild-3" aria-pressed="false" aria-label="Image 3 of 3"></button></div></div>
       </div>
       <div class="panel" id="p-mc" role="button" tabindex="0" aria-expanded="false">
-        <img class="on" src="../img/mc.jpg" width="1101" height="1400" alt="A black motorcycle on a rear stand outside a workshop" loading="lazy">
+        <div class="bg" aria-hidden="true"></div><img class="on" src="../img/mc.jpg" width="1206" height="1500" alt="A black motorcycle on a rear stand outside a workshop" loading="lazy">
         <span class="vert" aria-hidden="true">Motorcycling</span>
         <div class="info"><h3>Motorcycling</h3><p>I ride a motorcycle and like working on it myself.</p></div>
       </div>
       <div class="panel" id="p-motorsport" role="button" tabindex="0" aria-expanded="false">
-        <img class="on" src="../img/carrera.jpg" width="1128" height="1400" alt="White race cars lined up in the paddock at a race track" loading="lazy">
+        <div class="bg" aria-hidden="true"></div><img class="on" src="../img/carrera.jpg" width="1201" height="1500" alt="White race cars lined up in the paddock at a race track" loading="lazy">
         <span class="vert" aria-hidden="true">Motorsport</span>
         <div class="info"><h3>Motorsport</h3><p>I like watching racing live at the track.</p></div>
       </div>
     </div>
     <div class="panels">
       <div class="panel open" id="p-vinter" role="button" tabindex="0" aria-expanded="true">
-        <img class="on" src="../img/skidor.jpg" width="984" height="1400" alt="A ski slope against the light with spruce trees and a view over a winter landscape" loading="lazy"><img src="../img/snowboard.jpg" width="720" height="704" alt="A snowboard in the snow seen from above" loading="lazy">
+        <div class="bg" aria-hidden="true"></div><img class="on" src="../img/skidor.jpg" width="1200" height="1500" alt="A ski slope against the light with spruce trees and a view over a winter landscape" loading="lazy"><img src="../img/snowboard.jpg" width="720" height="900" alt="A snowboard in the snow seen from above" loading="lazy">
         <span class="vert" aria-hidden="true">Snowboarding</span>
         <div class="info"><h3>Snowboarding</h3><p>In winter I like to hit the slopes.</p><div class="dots"><button type="button" id="p-vinter-bild-1" aria-pressed="true" aria-label="Image 1 of 2"></button><button type="button" id="p-vinter-bild-2" aria-pressed="false" aria-label="Image 2 of 2"></button></div></div>
       </div>
       <div class="panel" id="p-basket" role="button" tabindex="0" aria-expanded="false">
-        <img class="on" src="../img/basket.jpg" width="1080" height="1277" alt="A basketball game in a large arena seen from floor level" loading="lazy">
+        <div class="bg" aria-hidden="true"></div><img class="on" src="../img/basket.jpg" width="1080" height="1350" alt="A basketball game in a large arena seen from floor level" loading="lazy">
         <span class="vert" aria-hidden="true">Basketball</span>
         <div class="info"><h3>Basketball</h3><p>I have been a referee and administrator at KFUM Örebro Basket, and I like watching games live.</p></div>
       </div>
       <div class="panel" id="p-golf" role="button" tabindex="0" aria-expanded="false">
-        <img class="on" style="object-position: 50% 0%" src="../img/golf.jpg" width="1440" height="1318" alt="Three golfers at a tee in a pine forest, with a red golf bag in the foreground" loading="lazy">
+        <div class="bg" aria-hidden="true"></div><img class="on v-golf" src="../img/golf.jpg" width="1200" height="1500" alt="Three golfers at a tee in a pine forest, with a red golf bag in the foreground" loading="lazy">
         <span class="vert" aria-hidden="true">Golf</span>
         <div class="info"><h3>Golf</h3><p>A round of golf when the weather allows.</p></div>
       </div>
       <div class="panel" id="p-resor" role="button" tabindex="0" aria-expanded="false">
-        <img class="on" src="../img/sagrada.jpg" width="1500" height="845" alt="The Sagrada Família in Barcelona seen between the trees" loading="lazy"><img src="../img/batllo.jpg" width="1500" height="1439" alt="The facade of Casa Batlló in Barcelona with its scaly roof" loading="lazy">
+        <div class="bg" aria-hidden="true"></div><img class="on" src="../img/sagrada.jpg" width="1500" height="845" alt="The Sagrada Família in Barcelona seen between the trees" loading="lazy"><img src="../img/batllo.jpg" width="1201" height="1500" alt="The facade of Casa Batlló in Barcelona with its scaly roof" loading="lazy">
         <span class="vert" aria-hidden="true">Travel</span>
         <div class="info"><h3>Travel</h3><p>Barcelona and Gaudí's buildings.</p><div class="dots"><button type="button" id="p-resor-bild-1" aria-pressed="true" aria-label="Image 1 of 2"></button><button type="button" id="p-resor-bild-2" aria-pressed="false" aria-label="Image 2 of 2"></button></div></div>
       </div>
     </div>
+    </div>
+  </div>
+</section>
+
+<section id="vag">
+  <div class="wrap sec">
+    <p class="label">The road here</p>
+    <div>
+      <h2>Timeline</h2>
+      <dl class="timeline">
+        <div><dt>2026 onwards</dt><dd><strong>Teaching assistant</strong><span>Linköping University</span></dd></div>
+        <div><dt>2026 onwards</dt><dd><strong>Head of composite production</strong><span>LiU Formula Student</span></dd></div>
+        <div><dt>2025 onwards</dt><dd><strong>Design and production engineer, aerodynamics</strong><span>LiU Formula Student</span></dd></div>
+        <div><dt>2024 to 2025</dt><dd><strong>Design engineer, test team</strong><span>LiU Formula Student</span></dd></div>
+        <div><dt>2024 onwards</dt><dd><strong>M.Sc. in Mechanical Engineering</strong><span>Linköping University</span></dd></div>
+        <div><dt>2023 to 2024</dt><dd><strong>Administrator</strong><span>KFUM Örebro Basket</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="verktyg">
+  <div class="wrap sec">
+    <p class="label">Tools</p>
+    <div>
+      <h2>What I work with</h2>
+      <div class="tools">
+        <div><h3>Simulation and CAD</h3><ul><li>CFD analysis</li><li>FEM analysis</li><li>CATIA, surface modelling</li><li>Creo</li><li>SolidWorks</li><li>MATLAB and programming</li></ul></div>
+        <div><h3>Manufacturing and testing</h3><ul><li>Carbon fibre composites</li><li>Production planning</li><li>Quality assurance</li><li>Vehicle testing</li></ul></div>
+        <div><h3>Leadership</h3><ul><li>Team leadership</li><li>Training and supervision</li></ul></div>
+      </div>
     </div>
   </div>
 </section>
@@ -393,37 +430,6 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
           <div><p>Appointed teaching assistant in the course from the new year.</p></div>
         </article>
       </div>
-    </div>
-  </div>
-</section>
-
-<section id="verktyg">
-  <div class="wrap sec">
-    <p class="label">Tools</p>
-    <div>
-      <h2>What I work with</h2>
-      <div class="tools">
-        <div><h3>Simulation and CAD</h3><ul><li>CFD analysis</li><li>FEM analysis</li><li>CATIA, surface modelling</li><li>Creo</li><li>SolidWorks</li><li>MATLAB and programming</li></ul></div>
-        <div><h3>Manufacturing and testing</h3><ul><li>Carbon fibre composites</li><li>Production planning</li><li>Quality assurance</li><li>Vehicle testing</li></ul></div>
-        <div><h3>Leadership</h3><ul><li>Team leadership</li><li>Training and supervision</li></ul></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="vag">
-  <div class="wrap sec">
-    <p class="label">The road here</p>
-    <div>
-      <h2>Timeline</h2>
-      <dl class="timeline">
-        <div><dt>2026 onwards</dt><dd><strong>Teaching assistant</strong><span>Linköping University</span></dd></div>
-        <div><dt>2026 onwards</dt><dd><strong>Head of composite production</strong><span>LiU Formula Student</span></dd></div>
-        <div><dt>2025 onwards</dt><dd><strong>Design and production engineer, aerodynamics</strong><span>LiU Formula Student</span></dd></div>
-        <div><dt>2024 to 2025</dt><dd><strong>Design engineer, test team</strong><span>LiU Formula Student</span></dd></div>
-        <div><dt>2024 onwards</dt><dd><strong>M.Sc. in Mechanical Engineering</strong><span>Linköping University</span></dd></div>
-        <div><dt>2023 to 2024</dt><dd><strong>Administrator</strong><span>KFUM Örebro Basket</span></dd></div>
-      </dl>
     </div>
   </div>
 </section>
@@ -485,13 +491,15 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
       p.querySelectorAll('img').forEach(function (b, j) { b.classList.toggle('on', j === i); });
       p.querySelectorAll('.dots button').forEach(function (x, j) { x.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
       p.dataset.bild = i;
+      var bg = p.querySelector('.bg'), b = p.querySelectorAll('img')[i];
+      if (bg && b) bg.style.backgroundImage = 'url("' + b.getAttribute('src') + '")';
     }
     function öppna(p) {
       paneler.forEach(function (x) { var på = x === p; x.classList.toggle('open', på); x.setAttribute('aria-expanded', på ? 'true' : 'false'); });
     }
     function paus() { pausTill = Date.now() + 15000; }
     paneler.forEach(function (p) {
-      p.dataset.bild = 0;
+      visaBild(p, 0);
       p.addEventListener('click', function () { öppna(p); paus(); });
       if (hover) p.addEventListener('mouseenter', function () { öppna(p); under = p; });
       p.addEventListener('keydown', function (e) { if (e.target === p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); öppna(p); paus(); } });

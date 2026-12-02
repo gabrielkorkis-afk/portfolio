@@ -104,15 +104,20 @@ figure { margin: 0; }
 
 /* Bildpar och galleri */
 .duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
-.duo img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border: 1px solid var(--line); }
-.duo img.topp { object-position: 50% 12%; }
+.duo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--line); }
 .duo figcaption { font-family: var(--mono); font-size: 0.75rem; line-height: 1.5; color: var(--muted); margin-top: 0.6rem; }
 .panelrader { grid-column: 1 / -1; display: grid; gap: 4px; margin-top: 0.5rem; }
-.panels { display: flex; gap: 4px; height: 31rem; }
+.panels { display: flex; gap: 4px; height: 35rem; }
 .panel { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; cursor: pointer; background: var(--surface); transition: flex-grow .55s cubic-bezier(.2,.7,.2,1); }
-.panel.open { flex-grow: 4.5; cursor: default; }
+.panel.open { flex-grow: 3; cursor: default; }
 .panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; filter: grayscale(0.25) brightness(0.8); transition: opacity .9s ease, filter .5s ease, transform .8s ease; }
 .panel img.on { opacity: 1; }
+/* öppen panel visar hela bilden, över en suddig kopia av samma bild */
+.panel .bg { position: absolute; inset: -40px; background-size: cover; background-position: center; filter: blur(26px) brightness(0.45); opacity: 0; transition: opacity .5s ease; }
+.panel.open .bg { opacity: 1; }
+.panel.open img.on { object-fit: contain; animation: visa .55s ease; }
+@keyframes visa { from { opacity: 0; } }
+.panel:not(.open) img.v-golf { object-position: 80% 50%; }
 .panel.open img { filter: none; }
 .panel:not(.open):hover img { filter: none; transform: scale(1.04); }
 .panel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 58%, rgba(5,7,9,0.82)); pointer-events: none; }
@@ -175,7 +180,8 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .ticker div { animation: none; }
-  .work, .work::before, .viewer img, .panel, .panel img, .panel .info, .panel .vert { transition: none; }
+  .work, .work::before, .viewer img, .panel, .panel img, .panel .info, .panel .vert, .panel .bg { transition: none; }
+  .panel.open img.on { animation: none; }
   .panel:not(.open):hover img { transform: none; }
 }
 </style>
@@ -187,7 +193,7 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
     <div class="hero">
       <p class="label">Portfölj · Maskinteknik · Linköping</p>
       <h1>Gabriel<br><span>Korkis</span></h1>
-      <p class="lead">Jag leder kompositproduktionen i LiU Formula Student och har designat och byggt bilens bakvinge i kolfiber. Vid sidan av läser jag maskinteknik vid Linköpings universitet och arbetar som amanuens.</p>
+      <p class="lead">Jag heter Gabriel och läser maskinteknik vid Linköpings universitet. Jag vill förstå hur saker fungerar och sedan bygga dem med egna händer, oavsett om det är en bakvinge i kolfiber eller min egen motorcykel. På fritiden hittar du mig helst på fjället, vid en racerbana eller på ett flygfält.</p>
       <div class="links">
         <a class="btn primary" href="#arbeten">Se vad jag har gjort</a>
         <a class="btn" href="https://www.linkedin.com/in/gabrielkorkis/">LinkedIn</a>
@@ -271,15 +277,15 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
       </div>
       <div class="duo">
         <figure>
-          <img class="topp" src="img/bil-bak.jpg" width="1145" height="1400" alt="Formelbilen sedd bakifrån med bakvinge, bakhjul och hjulupphängning" loading="lazy">
-          <figcaption>Bakvinge och bakhjulsupphängning på nära håll, i depån.</figcaption>
+          <img src="img/bil-bak.jpg" width="1198" height="1500" alt="Formelbilen sedd bakifrån med bakvinge, bakhjul och hjulupphängning" loading="lazy">
+          <figcaption>Bilen bakifrån i depån, med bakvingen och bakhjulsupphängningen.</figcaption>
         </figure>
         <figure>
-          <img src="img/ram.jpg" width="1400" height="1054" alt="Formelbilens stålrörsram, nylackerad i ljusblått i en sprutbox" loading="lazy">
+          <img src="img/ram.jpg" width="1200" height="1500" alt="Formelbilens stålrörsram, nylackerad i ljusblått i en sprutbox" loading="lazy">
           <figcaption>Bilens stålrörsram, nylackerad i sprutboxen.</figcaption>
         </figure>
         <figure>
-          <img src="img/kolfiberyta.jpg" width="1219" height="1300" alt="Närbild på en blank kolfiberyta där vävens mönster syns tydligt" loading="lazy">
+          <img src="img/kolfiberyta.jpg" width="1201" height="1500" alt="Närbild på en blank kolfiberyta där vävens mönster syns tydligt" loading="lazy">
           <figcaption>Den färdiga ytan på en kolfiberdetalj efter layup och härdning.</figcaption>
         </figure>
       </div>
@@ -332,48 +338,79 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
     <div class="panelrader">
     <div class="panels">
       <div class="panel open" id="p-flyg" role="button" tabindex="0" aria-expanded="true">
-        <img class="on" src="img/cockpit.jpg" width="1431" height="1500" alt="Utsikt från förarplatsen i ett litet flygplan över en stad, med händerna på spaken" loading="lazy"><img src="img/flygdrakt.jpg" width="984" height="840" alt="Gabriel i flygdräkt och hjälm framför en projicerad bild av ett gult flygplan med Saabs logotyp" loading="lazy"><img style="object-position: 62% 50%" src="img/viggen.jpg" width="1500" height="1226" alt="En Saab 37 Viggen i splitterkamouflage på en flygdag" loading="lazy"><img src="img/flygplan.jpg" width="1400" height="696" alt="Ett vitt litet flygplan på gräs vid ett flygfält" loading="lazy">
+        <div class="bg" aria-hidden="true"></div><img class="on" src="img/cockpit.jpg" width="1206" height="1500" alt="Utsikt från förarplatsen i ett litet flygplan över en stad, med händerna på spaken" loading="lazy"><img src="img/flygdrakt.jpg" width="1500" height="1125" alt="Gabriel i flygdräkt och hjälm framför en projicerad bild av ett gult flygplan med Saabs logotyp" loading="lazy"><img src="img/viggen.jpg" width="1500" height="1137" alt="En Saab 37 Viggen i splitterkamouflage på en flygdag" loading="lazy"><img src="img/flygplan.jpg" width="1500" height="1119" alt="Ett vitt litet flygplan på gräs vid ett flygfält" loading="lazy">
         <span class="vert" aria-hidden="true">Flyg</span>
         <div class="info"><h3>Flyg</h3><p>Flyg intresserar mig, både från marken och från förarplatsen.</p><div class="dots"><button type="button" id="p-flyg-bild-1" aria-pressed="true" aria-label="Bild 1 av 4"></button><button type="button" id="p-flyg-bild-2" aria-pressed="false" aria-label="Bild 2 av 4"></button><button type="button" id="p-flyg-bild-3" aria-pressed="false" aria-label="Bild 3 av 4"></button><button type="button" id="p-flyg-bild-4" aria-pressed="false" aria-label="Bild 4 av 4"></button></div></div>
       </div>
       <div class="panel" id="p-fjall" role="button" tabindex="0" aria-expanded="false">
-        <img class="on" src="img/dal.jpg" width="1125" height="1400" alt="Utsikt från en fjälltopp över en djup dal med en älv och branta bergväggar" loading="lazy"><img src="img/talt.jpg" width="1400" height="788" alt="Ett tält på en fjällhed i solnedgång med berg i bakgrunden" loading="lazy"><img src="img/fjallsjo.jpg" width="1400" height="788" alt="En liten fjällsjö på en höjd med bergstoppar och moln i bakgrunden" loading="lazy">
+        <div class="bg" aria-hidden="true"></div><img class="on" src="img/dal.jpg" width="1206" height="1500" alt="Utsikt från en fjälltopp över en djup dal med en älv och branta bergväggar" loading="lazy"><img src="img/talt.jpg" width="1500" height="845" alt="Ett tält på en fjällhed i solnedgång med berg i bakgrunden" loading="lazy"><img src="img/fjallsjo.jpg" width="1500" height="844" alt="En liten fjällsjö på en höjd med bergstoppar och moln i bakgrunden" loading="lazy">
         <span class="vert" aria-hidden="true">Fjällvandring</span>
         <div class="info"><h3>Fjällvandring</h3><p>Vandring med tält och ryggsäck i fjällen.</p><div class="dots"><button type="button" id="p-fjall-bild-1" aria-pressed="true" aria-label="Bild 1 av 3"></button><button type="button" id="p-fjall-bild-2" aria-pressed="false" aria-label="Bild 2 av 3"></button><button type="button" id="p-fjall-bild-3" aria-pressed="false" aria-label="Bild 3 av 3"></button></div></div>
       </div>
       <div class="panel" id="p-mc" role="button" tabindex="0" aria-expanded="false">
-        <img class="on" src="img/mc.jpg" width="1101" height="1400" alt="En svart motorcykel på ett bakhjulsstöd utanför en verkstad" loading="lazy">
+        <div class="bg" aria-hidden="true"></div><img class="on" src="img/mc.jpg" width="1206" height="1500" alt="En svart motorcykel på ett bakhjulsstöd utanför en verkstad" loading="lazy">
         <span class="vert" aria-hidden="true">Motorcykel</span>
         <div class="info"><h3>Motorcykel</h3><p>Jag kör motorcykel och mekar gärna med den själv.</p></div>
       </div>
       <div class="panel" id="p-motorsport" role="button" tabindex="0" aria-expanded="false">
-        <img class="on" src="img/carrera.jpg" width="1128" height="1400" alt="Vita racerbilar uppställda i depån på en racerbana" loading="lazy">
+        <div class="bg" aria-hidden="true"></div><img class="on" src="img/carrera.jpg" width="1201" height="1500" alt="Vita racerbilar uppställda i depån på en racerbana" loading="lazy">
         <span class="vert" aria-hidden="true">Motorsport</span>
         <div class="info"><h3>Motorsport</h3><p>Jag följer gärna racing på plats vid banan.</p></div>
       </div>
     </div>
     <div class="panels">
       <div class="panel open" id="p-vinter" role="button" tabindex="0" aria-expanded="true">
-        <img class="on" src="img/skidor.jpg" width="984" height="1400" alt="En skidbacke i motljus med granar och utsikt över ett vinterlandskap" loading="lazy"><img src="img/snowboard.jpg" width="720" height="704" alt="En snowboard i snön sedd uppifrån" loading="lazy">
+        <div class="bg" aria-hidden="true"></div><img class="on" src="img/skidor.jpg" width="1200" height="1500" alt="En skidbacke i motljus med granar och utsikt över ett vinterlandskap" loading="lazy"><img src="img/snowboard.jpg" width="720" height="900" alt="En snowboard i snön sedd uppifrån" loading="lazy">
         <span class="vert" aria-hidden="true">Snowboard</span>
         <div class="info"><h3>Snowboard</h3><p>På vintern blir det gärna backen.</p><div class="dots"><button type="button" id="p-vinter-bild-1" aria-pressed="true" aria-label="Bild 1 av 2"></button><button type="button" id="p-vinter-bild-2" aria-pressed="false" aria-label="Bild 2 av 2"></button></div></div>
       </div>
       <div class="panel" id="p-basket" role="button" tabindex="0" aria-expanded="false">
-        <img class="on" src="img/basket.jpg" width="1080" height="1277" alt="En basketmatch i en stor arena sedd från golvnivå" loading="lazy">
+        <div class="bg" aria-hidden="true"></div><img class="on" src="img/basket.jpg" width="1080" height="1350" alt="En basketmatch i en stor arena sedd från golvnivå" loading="lazy">
         <span class="vert" aria-hidden="true">Basket</span>
         <div class="info"><h3>Basket</h3><p>Jag har varit domare och administratör i KFUM Örebro Basket, och ser gärna matcher på plats.</p></div>
       </div>
       <div class="panel" id="p-golf" role="button" tabindex="0" aria-expanded="false">
-        <img class="on" style="object-position: 50% 0%" src="img/golf.jpg" width="1440" height="1318" alt="Tre golfspelare vid ett utslag i en tallskog, med en röd golfbag i förgrunden" loading="lazy">
+        <div class="bg" aria-hidden="true"></div><img class="on v-golf" src="img/golf.jpg" width="1200" height="1500" alt="Tre golfspelare vid ett utslag i en tallskog, med en röd golfbag i förgrunden" loading="lazy">
         <span class="vert" aria-hidden="true">Golf</span>
         <div class="info"><h3>Golf</h3><p>En runda golf när vädret tillåter.</p></div>
       </div>
       <div class="panel" id="p-resor" role="button" tabindex="0" aria-expanded="false">
-        <img class="on" src="img/sagrada.jpg" width="1500" height="845" alt="Sagrada Família i Barcelona sedd mellan träden" loading="lazy"><img src="img/batllo.jpg" width="1500" height="1439" alt="Fasaden på Casa Batlló i Barcelona med sitt fjälliga tak" loading="lazy">
+        <div class="bg" aria-hidden="true"></div><img class="on" src="img/sagrada.jpg" width="1500" height="845" alt="Sagrada Família i Barcelona sedd mellan träden" loading="lazy"><img src="img/batllo.jpg" width="1201" height="1500" alt="Fasaden på Casa Batlló i Barcelona med sitt fjälliga tak" loading="lazy">
         <span class="vert" aria-hidden="true">Resor</span>
         <div class="info"><h3>Resor</h3><p>Barcelona och Gaudís byggnader.</p><div class="dots"><button type="button" id="p-resor-bild-1" aria-pressed="true" aria-label="Bild 1 av 2"></button><button type="button" id="p-resor-bild-2" aria-pressed="false" aria-label="Bild 2 av 2"></button></div></div>
       </div>
     </div>
+    </div>
+  </div>
+</section>
+
+<section id="vag">
+  <div class="wrap sec">
+    <p class="label">Vägen hit</p>
+    <div>
+      <h2>Tidslinje</h2>
+      <dl class="timeline">
+        <div><dt>2026 och framåt</dt><dd><strong>Amanuens</strong><span>Linköpings universitet</span></dd></div>
+        <div><dt>2026 och framåt</dt><dd><strong>Produktionsledare, komposit</strong><span>LiU Formula Student</span></dd></div>
+        <div><dt>2025 och framåt</dt><dd><strong>Design- och produktionsingenjör, aerodynamik</strong><span>LiU Formula Student</span></dd></div>
+        <div><dt>2024 till 2025</dt><dd><strong>Designingenjör, testteam</strong><span>LiU Formula Student</span></dd></div>
+        <div><dt>2024 och framåt</dt><dd><strong>Civilingenjör i maskinteknik</strong><span>Linköpings universitet</span></dd></div>
+        <div><dt>2023 till 2024</dt><dd><strong>Administratör</strong><span>KFUM Örebro Basket</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="verktyg">
+  <div class="wrap sec">
+    <p class="label">Verktyg</p>
+    <div>
+      <h2>Det jag arbetar med</h2>
+      <div class="tools">
+        <div><h3>Beräkning och CAD</h3><ul><li>CFD-analys</li><li>FEM-analys</li><li>CATIA, ytmodellering</li><li>Creo</li><li>SolidWorks</li><li>MATLAB och programmering</li></ul></div>
+        <div><h3>Tillverkning och test</h3><ul><li>Kolfiberkomposit</li><li>Produktionsplanering</li><li>Kvalitetssäkring</li><li>Fordonstester</li></ul></div>
+        <div><h3>Ledarskap</h3><ul><li>Teamledning</li><li>Utbildning och handledning</li></ul></div>
+      </div>
     </div>
   </div>
 </section>
@@ -393,37 +430,6 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
           <div><p>Anlitad som amanuens i kursen från årsskiftet.</p></div>
         </article>
       </div>
-    </div>
-  </div>
-</section>
-
-<section id="verktyg">
-  <div class="wrap sec">
-    <p class="label">Verktyg</p>
-    <div>
-      <h2>Det jag arbetar med</h2>
-      <div class="tools">
-        <div><h3>Beräkning och CAD</h3><ul><li>CFD-analys</li><li>FEM-analys</li><li>CATIA, ytmodellering</li><li>Creo</li><li>SolidWorks</li><li>MATLAB och programmering</li></ul></div>
-        <div><h3>Tillverkning och test</h3><ul><li>Kolfiberkomposit</li><li>Produktionsplanering</li><li>Kvalitetssäkring</li><li>Fordonstester</li></ul></div>
-        <div><h3>Ledarskap</h3><ul><li>Teamledning</li><li>Utbildning och handledning</li></ul></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="vag">
-  <div class="wrap sec">
-    <p class="label">Vägen hit</p>
-    <div>
-      <h2>Tidslinje</h2>
-      <dl class="timeline">
-        <div><dt>2026 och framåt</dt><dd><strong>Amanuens</strong><span>Linköpings universitet</span></dd></div>
-        <div><dt>2026 och framåt</dt><dd><strong>Produktionsledare, komposit</strong><span>LiU Formula Student</span></dd></div>
-        <div><dt>2025 och framåt</dt><dd><strong>Design- och produktionsingenjör, aerodynamik</strong><span>LiU Formula Student</span></dd></div>
-        <div><dt>2024 till 2025</dt><dd><strong>Designingenjör, testteam</strong><span>LiU Formula Student</span></dd></div>
-        <div><dt>2024 och framåt</dt><dd><strong>Civilingenjör i maskinteknik</strong><span>Linköpings universitet</span></dd></div>
-        <div><dt>2023 till 2024</dt><dd><strong>Administratör</strong><span>KFUM Örebro Basket</span></dd></div>
-      </dl>
     </div>
   </div>
 </section>
@@ -485,13 +491,15 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
       p.querySelectorAll('img').forEach(function (b, j) { b.classList.toggle('on', j === i); });
       p.querySelectorAll('.dots button').forEach(function (x, j) { x.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
       p.dataset.bild = i;
+      var bg = p.querySelector('.bg'), b = p.querySelectorAll('img')[i];
+      if (bg && b) bg.style.backgroundImage = 'url("' + b.getAttribute('src') + '")';
     }
     function öppna(p) {
       paneler.forEach(function (x) { var på = x === p; x.classList.toggle('open', på); x.setAttribute('aria-expanded', på ? 'true' : 'false'); });
     }
     function paus() { pausTill = Date.now() + 15000; }
     paneler.forEach(function (p) {
-      p.dataset.bild = 0;
+      visaBild(p, 0);
       p.addEventListener('click', function () { öppna(p); paus(); });
       if (hover) p.addEventListener('mouseenter', function () { öppna(p); under = p; });
       p.addEventListener('keydown', function (e) { if (e.target === p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); öppna(p); paus(); } });
