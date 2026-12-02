@@ -102,6 +102,20 @@ dl { margin: 0; }
 .viewer figcaption { font-family: var(--mono); font-size: 0.76rem; line-height: 1.55; color: var(--muted); padding: 0.9rem 1rem 1.1rem; border-top: 1px solid var(--line); min-height: 4.6rem; }
 figure { margin: 0; }
 
+/* Bildpar och galleri */
+.duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+.duo img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border: 1px solid var(--line); }
+.duo img.topp { object-position: 50% 12%; }
+.duo figcaption { font-family: var(--mono); font-size: 0.75rem; line-height: 1.5; color: var(--muted); margin-top: 0.6rem; }
+.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 12rem; grid-auto-flow: dense; gap: 0.6rem; margin: 1.75rem 0 2.5rem; }
+.gallery figure { position: relative; overflow: hidden; background: var(--surface); }
+.gallery .tall { grid-row: span 2; }
+.gallery .wide { grid-column: span 2; }
+.gallery img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.gallery figure:hover img { transform: scale(1.04); }
+.gallery figcaption { position: absolute; inset: auto 0 0 0; padding: 2rem 0.8rem 0.6rem; background: linear-gradient(transparent, rgba(5,7,9,0.88)); font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
+.gallery figcaption::before { content: ""; display: inline-block; width: 0.8rem; height: 2px; background: var(--accent); vertical-align: middle; margin-right: 0.5rem; }
+
 /* Process */
 .process { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); counter-reset: steg; }
 .process li { counter-increment: steg; position: relative; padding: 1.4rem 0.9rem 1.1rem 0; border-top: 2px solid #33404c; font-weight: 600; line-height: 1.3; }
@@ -138,11 +152,13 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
   .timeline div { grid-template-columns: minmax(0, 1fr); }
   .hero { padding-block: 9.5rem 2rem; }
   .viewer img { padding: 0.5rem; }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 9.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .ticker div { animation: none; }
-  .work, .work::before, .viewer img { transition: none; }
+  .work, .work::before, .viewer img, .gallery img { transition: none; }
+  .gallery figure:hover img { transform: none; }
 }
 </style>
 </head>
@@ -234,6 +250,16 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
             <ul class="tags"><li>Fordonstester</li><li>FEM</li><li>Konstruktion</li></ul>
           </div>
         </article>
+      </div>
+      <div class="duo">
+        <figure>
+          <img class="topp" src="img/bil-bak.jpg" width="1145" height="1400" alt="Formelbilen sedd bakifrån med bakvinge, bakhjul och hjulupphängning" loading="lazy">
+          <figcaption>Bilen sedd bakifrån, med bakvingen överst och bakhjulsupphängningen under.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/ram.jpg" width="1400" height="1054" alt="Formelbilens stålrörsram, nylackerad i ljusblått i en sprutbox" loading="lazy">
+          <figcaption>Bilens stålrörsram, nylackerad i sprutboxen.</figcaption>
+        </figure>
       </div>
       <figure class="viewer">
         <div class="stage"><img id="cfd-bild" src="img/cfd-fram.webp" width="1500" height="1208" alt="CFD-bild av formelbilen snett framifrån, färgad efter tryckkoefficient"></div>
@@ -329,6 +355,17 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
     <p class="label">Utanför ingenjörsjobbet</p>
     <div>
       <h2>Intressen</h2>
+      <p class="prose">När jag inte är i verkstaden är jag gärna ute: på fjället med tält, på motorcykeln, i skidbacken eller vid en racerbana eller ett flygfält.</p>
+      <div class="gallery">
+        <figure class="tall"><img src="img/dal.jpg" width="1125" height="1400" alt="Utsikt från en fjälltopp över en djup dal med en älv och branta bergväggar" loading="lazy"><figcaption>Fjällvandring</figcaption></figure>
+        <figure class="wide"><img src="img/talt.jpg" width="1400" height="788" alt="Ett tält på en fjällhed i solnedgång med berg i bakgrunden" loading="lazy"><figcaption>Tältnatt på fjället</figcaption></figure>
+        <figure class="tall"><img src="img/mc.jpg" width="1101" height="1400" alt="En svart motorcykel på ett bakhjulsstöd utanför en verkstad" loading="lazy"><figcaption>Motorcykel</figcaption></figure>
+        <figure class="wide"><img src="img/fjallsjo.jpg" width="1400" height="788" alt="En liten fjällsjö på en höjd med bergstoppar och moln i bakgrunden" loading="lazy"><figcaption>Fjällvandring</figcaption></figure>
+        <figure class="tall"><img src="img/carrera.jpg" width="1128" height="1400" alt="Vita racerbilar uppställda i depån på en racerbana" loading="lazy"><figcaption>Motorsport</figcaption></figure>
+        <figure class="wide"><img src="img/f35.jpg" width="1400" height="508" alt="Ett stridsflygplan uppställt på plattan under en flygdag" loading="lazy"><figcaption>Flygdag</figcaption></figure>
+        <figure class="tall"><img src="img/skidor.jpg" width="984" height="1400" alt="En skidbacke i motljus med granar och utsikt över ett vinterlandskap" loading="lazy"><figcaption>Skidåkning</figcaption></figure>
+        <figure class="wide"><img src="img/flygplan.jpg" width="1400" height="696" alt="Ett vitt litet flygplan på gräs vid ett flygfält" loading="lazy"><figcaption>Flyg</figcaption></figure>
+      </div>
       <div class="works">
         <article class="work">
           <div><h3>Basket</h3></div>
@@ -337,10 +374,6 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
         <article class="work">
           <div><h3>Simracing</h3></div>
           <div><p>Jag bygger på en egen sim-rigg hemma.</p></div>
-        </article>
-        <article class="work">
-          <div><h3>Motorcykel</h3></div>
-          <div><p>Jag har MC-körkort, och intresset för fordon finns även utanför verkstaden.</p></div>
         </article>
       </div>
     </div>
