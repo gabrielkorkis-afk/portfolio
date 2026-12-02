@@ -479,57 +479,63 @@ footer { padding-block: 1.5rem 2.5rem; font-family: var(--mono); font-size: 0.75
   });
 })();
 
-// Intressen: två rader med paneler. En panel per rad är öppen. Bilderna byter av sig själva:
-// först bilderna i den öppna panelen, sedan nästa panel. Med muspekaren över en panel stannar
-// raden kvar där och panelens bilder byter fortare. Efter ett eget val pausar bytet en stund.
+// Intressen: två rader med paneler, en öppen per rad. Bilderna byter av sig själva i en slinga
+// som en orm: första raden från vänster till höger, sedan andra raden från höger till vänster,
+// och alla bilder i en panel visas innan nästa öppnas. Med muspekaren över en panel pausar
+// slingan och bara den panelens bilder byter. Efter ett eget klick pausar slingan en stund.
 (function () {
   var lugn = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hover = matchMedia('(hover: hover) and (min-width: 721px)').matches;
-  document.querySelectorAll('.panels').forEach(function (rad, radnr) {
-    var paneler = Array.prototype.slice.call(rad.querySelectorAll('.panel'));
-    var pausTill = 0, pekar = false, synlig = false, under = null;
-    function visaBild(p, i) {
-      p.querySelectorAll('img').forEach(function (b, j) { b.classList.toggle('on', j === i); });
-      p.querySelectorAll('.dots button').forEach(function (x, j) { x.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
-      p.dataset.bild = i;
-      var bg = p.querySelector('.bg'), b = p.querySelectorAll('img')[i];
-      if (bg && b) bg.style.backgroundImage = 'url("' + b.getAttribute('src') + '")';
-      if (b) p.classList.toggle('visar-hel', b.classList.contains('hel'));
-    }
-    function öppna(p) {
-      paneler.forEach(function (x) { var på = x === p; x.classList.toggle('open', på); x.setAttribute('aria-expanded', på ? 'true' : 'false'); });
-    }
-    function paus() { pausTill = Date.now() + 15000; }
-    paneler.forEach(function (p) {
-      visaBild(p, 0);
-      p.addEventListener('click', function () { öppna(p); paus(); });
-      if (hover) p.addEventListener('mouseenter', function () { öppna(p); under = p; });
-      p.addEventListener('keydown', function (e) { if (e.target === p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); öppna(p); paus(); } });
-      p.querySelectorAll('.dots button').forEach(function (k, i) {
-        k.addEventListener('click', function (e) { e.stopPropagation(); visaBild(p, i); paus(); });
-      });
-    });
-    rad.addEventListener('mouseenter', function () { pekar = true; });
-    rad.addEventListener('mouseleave', function () { pekar = false; under = null; });
-    if (lugn) return;
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (t) { synlig = t[0].isIntersecting; }, { threshold: 0.3 }).observe(rad); else synlig = true;
-    function nästa() {
-      if (!synlig || pekar || Date.now() < pausTill || document.hidden) return;
-      var i = paneler.findIndex(function (x) { return x.classList.contains('open'); });
-      var p = paneler[i], antal = p.querySelectorAll('img').length, bild = +p.dataset.bild;
-      if (bild + 1 < antal) { visaBild(p, bild + 1); return; }
-      var ny = paneler[(i + 1) % paneler.length];
-      visaBild(ny, 0); öppna(ny);
-      setTimeout(function () { visaBild(p, 0); }, 700);
-    }
-    setTimeout(function () { setInterval(nästa, 4200); }, radnr * 2100);
-    // med muspekaren över en panel byter dess bilder fortare
-    setInterval(function () {
-      if (!under || Date.now() < pausTill) return;
-      var antal = under.querySelectorAll('img').length;
-      if (antal > 1) visaBild(under, (+under.dataset.bild + 1) % antal);
-    }, 1700);
+  var ordning = [];
+  document.querySelectorAll('.panels').forEach(function (rad, i) {
+    var p = Array.prototype.slice.call(rad.querySelectorAll('.panel'));
+    ordning = ordning.concat(i % 2 ? p.reverse() : p);
   });
+  var pos = 0, under = null, pausTill = 0, synlig = false;
+  function visaBild(p, i) {
+    p.querySelectorAll('img').forEach(function (b, j) { b.classList.toggle('on', j === i); });
+    p.querySelectorAll('.dots button').forEach(function (x, j) { x.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+    p.dataset.bild = i;
+    var bg = p.querySelector('.bg'), b = p.querySelectorAll('img')[i];
+    if (bg && b) bg.style.backgroundImage = 'url("' + b.getAttribute('src') + '")';
+    if (b) p.classList.toggle('visar-hel', b.classList.contains('hel'));
+  }
+  function öppna(p) {
+    p.parentElement.querySelectorAll('.panel').forEach(function (x) { var på = x === p; x.classList.toggle('open', på); x.setAttribute('aria-expanded', på ? 'true' : 'false'); });
+  }
+  function paus() { pausTill = Date.now() + 15000; }
+  ordning.forEach(function (p, nr) {
+    visaBild(p, 0);
+    p.addEventListener('click', function () { öppna(p); pos = nr; paus(); });
+    if (hover) {
+      p.addEventListener('mouseenter', function () { öppna(p); under = p; pos = nr; });
+      p.addEventListener('mouseleave', function () { if (under === p) under = null; });
+    }
+    p.addEventListener('keydown', function (e) { if (e.target === p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); öppna(p); pos = nr; paus(); } });
+    p.querySelectorAll('.dots button').forEach(function (k, i) {
+      k.addEventListener('click', function (e) { e.stopPropagation(); visaBild(p, i); pos = nr; paus(); });
+    });
+  });
+  if (lugn) return;
+  var allt = document.querySelector('.panelrader');
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (t) { synlig = t[0].isIntersecting; }, { threshold: 0.2 }).observe(allt); else synlig = true;
+  // slingan
+  setInterval(function () {
+    if (!synlig || under || Date.now() < pausTill || document.hidden) return;
+    var p = ordning[pos], antal = p.querySelectorAll('img').length, bild = +p.dataset.bild;
+    if (!p.classList.contains('open')) { öppna(p); return; }
+    if (bild + 1 < antal) { visaBild(p, bild + 1); return; }
+    pos = (pos + 1) % ordning.length;
+    var ny = ordning[pos];
+    visaBild(ny, 0); öppna(ny);
+    if (ny.parentElement === p.parentElement) setTimeout(function () { visaBild(p, 0); }, 700);
+  }, 3400);
+  // med muspekaren över en panel byter bara dess bilder, lite fortare
+  setInterval(function () {
+    if (!under || Date.now() < pausTill) return;
+    var antal = under.querySelectorAll('img').length;
+    if (antal > 1) visaBild(under, (+under.dataset.bild + 1) % antal);
+  }, 1700);
 })();
 
 // Strömlinjer: potentialströmning kring en Joukowski-profil med Kutta-villkor.
